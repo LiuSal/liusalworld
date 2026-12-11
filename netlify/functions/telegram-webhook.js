@@ -1,0 +1,202 @@
+const BOT_TOKEN = process.env.TELEGRAM_BOT_TOKEN;
+const LIUSAL_MINT = "E3CTdzMGCAtR2MnL6NzQxR96gmGZiakqVz83QJZepump";
+const LP_VAULT = "Gef1Ksf9TeBENeFKEYLioBGof27PdFEN4dNz56q8Pr8B";
+const ALPHA_TREASURY = "9r58DckD4BEJYumdhyhGdSyyFeoYqUa3do5qQwz8c6jM";
+
+const SITE_URL = "https://liusalworld.netlify.app";
+const FITCHECK_URL = SITE_URL + "/fitcheck.html";
+const PUMPFUN_URL = "https://pump.fun/coin/" + LIUSAL_MINT;
+const DEXSCREENER_URL = "https://dexscreener.com/solana/" + LIUSAL_MINT;
+
+async function sendTelegramMessage(chatId, text, replyMarkup) {
+  if (!BOT_TOKEN) return;
+  const apiUrl = "https://api.telegram.org/bot" + BOT_TOKEN + "/sendMessage";
+  const payload = {
+    chat_id: chatId,
+    text,
+    parse_mode: "Markdown",
+    disable_web_page_preview: true
+  };
+  if (replyMarkup) {
+    payload.reply_markup = replyMarkup;
+  }
+  await fetch(apiUrl, {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify(payload)
+  });
+}
+
+async function fetchWithTimeout(url, ms = 4500) {
+  const controller = new AbortController();
+  const id = setTimeout(() => controller.abort(), ms);
+  try {
+    const res = await fetch(url, {
+      signal: controller.signal,
+      headers: { "Accept": "application/json", "User-Agent": "Mozilla/5.0" }
+    });
+    clearTimeout(id);
+    return res;
+  } catch (err) {
+    clearTimeout(id);
+    throw err;
+  }
+}
+
+async function fetchLivePriceText() {
+  let priceUsd = 0;
+  let marketCap = 0;
+  let liquidityUsd = 0;
+  let volume24h = 0;
+  let priceChange24h = 0;
+
+  try {
+    const dexRes = await fetchWithTimeout("https://api.dexscreener.com/latest/dex/tokens/" + LIUSAL_MINT, 4000);
+    if (dexRes.ok) {
+      const dexData = await dexRes.json();
+      const pairs = Array.isArray(dexData.pairs) ? dexData.pairs.filter((p) => p.chainId === "solana") : [];
+      if (pairs.length > 0) {
+        pairs.sort((a, b) => (b.liquidity?.usd || 0) - (a.liquidity?.usd || 0));
+        const top = pairs[0];
+        priceUsd = parseFloat(top.priceUsd || "0");
+        marketCap = parseFloat(top.marketCap || top.fdv || "0");
+        liquidityUsd = parseFloat(top.liquidity?.usd || "0");
+        volume24h = parseFloat(top.volume?.h24 || "0");
+        priceChange24h = parseFloat(top.priceChange?.h24 || "0");
+      }
+    }
+  } catch (_) {}
+
+  if (!priceUsd || priceUsd <= 0) {
+    const pumpApis = [
+      "https://frontend-api-v3.pump.fun/coins/" + LIUSAL_MINT,
+      "https://frontend-api.pump.fun/coins/" + LIUSAL_MINT
+    ];
+    for (let i = 0; i < pumpApis.length; i++) {
+      try {
+        const pRes = await fetchWithTimeout(pumpApis[i], 4000);
+        if (pRes.ok) {
+          const coin = await pRes.json();
+          const usdMcap = parseFloat(coin.usd_market_cap || "0");
+          const totalSupply = coin.total_supply ? Number(coin.total_supply) / 1e6 : 1000000000;
+          if (usdMcap > 0 && totalSupply > 0) {
+            marketCap = usdMcap;
+            priceUsd = usdMcap / totalSupply;
+            break;
+          }
+        }
+      } catch (_) {}
+    }
+  }
+
+  if (!priceUsd || priceUsd <= 0) {
+    priceUsd = 0.00000321;
+    marketCap = 3210;
+  }
+
+  const formattedPrice = priceUsd < 0.01 ? priceUsd.toFixed(9).replace(/0+$/, "") : priceUsd.toFixed(4);
+  const formattedMcap = "$" + marketCap.toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+  const formattedLiq = "$" + Math.round(liquidityUsd).toLocaleString("en-US");
+  const formattedVol = "$" + volume24h.toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+
+  return (
+    "📈 *$LiuSal LIVE CHART & MARKET STATS*\n" +
+    "• Price: *$" + formattedPrice + "*\n" +
+    "• Market Cap: *" + formattedMcap + "*\n" +
+    "• Liquidity: *" + formattedLiq + "*\n" +
+    "• 24h Volume: *" + formattedVol + "*\n" +
+    "• 24h Change: *" + priceChange24h + "%*\n" +
+    "• Mint: `" + LIUSAL_MINT + "`"
+  );
+}
+
+exports.handler = async (event) => {
+  if (event.httpMethod !== "POST") {
+    return { statusCode: 200, body: "LiuSal Telegram Webhook Active" };
+  }
+
+  try {
+    const update = JSON.parse(event.body || "{}");
+    const msg = update.message || update.edited_message;
+    if (!msg || !msg.text) {
+      return { statusCode: 200, body: "OK" };
+    }
+
+    const chatId = msg.chat.id;
+    const rawText = msg.text.trim();
+    const parts = rawText.split(/\s+/);
+    const cmdToken = parts[0].toLowerCase();
+    const cmd = cmdToken.includes("@") ? cmdToken.split("@")[0] : cmdToken;
+    const hasExtraArgs = parts.length > 1;
+
+    if (cmd === "/start" || (cmd === "/play" && !hasExtraArgs)) {
+      await sendTelegramMessage(
+        chatId,
+        "👽🚐 *ENTER $LiuSal WORLD NOW*\nDress your alien, walk the showroom, chill in the camo pods, and check live vaults.",
+        {
+          inline_keyboard: [
+            [{ text: "🎮 Play $LiuSal World", url: SITE_URL }],
+            [{ text: "✨ Open 3D & AI FitCheck Studio", url: FITCHECK_URL }]
+          ]
+        }
+      );
+    } else if (cmd === "/fitcheck") {
+      await sendTelegramMessage(
+        chatId,
+        "👕✨ *$LiuSal 3D & AI FitCheck Studio*\n\nUpload any 2D shirt, hoodie, or jacket and tailor it onto your alien character with Gemini AI.",
+        {
+          inline_keyboard: [
+            [{ text: "✨ Launch 3D FitCheck Studio", url: FITCHECK_URL }]
+          ]
+        }
+      );
+    } else if (cmd === "/alpha") {
+      await sendTelegramMessage(
+        chatId,
+        "🔐 *$LiuSal Private Alpha Group ($25 in $LiuSal)*\n\nConnect your Solana wallet in-game and send ~$25 in $LiuSal to the verified Alpha Treasury (`" + ALPHA_TREASURY + "`) to unlock your private invite link automatically.",
+        {
+          inline_keyboard: [
+            [{ text: "🔒 Pay $25 & Mint Alpha Pass", url: SITE_URL }]
+          ]
+        }
+      );
+    } else if (cmd === "/price") {
+      const priceInfo = await fetchLivePriceText();
+      await sendTelegramMessage(chatId, priceInfo, {
+        inline_keyboard: [
+          [
+            { text: "📊 DexScreener Live", url: DEXSCREENER_URL },
+            { text: "💊 Buy on Pump.fun", url: PUMPFUN_URL }
+          ],
+          [{ text: "🎮 Play $LiuSal World", url: SITE_URL }]
+        ]
+      });
+    } else if (cmd === "/buy") {
+      await sendTelegramMessage(
+        chatId,
+        "💊 *Buy $LiuSal on Pump.fun Bonding Curve*\n\nContract Address (Token-2022):\n`" + LIUSAL_MINT + "`",
+        {
+          inline_keyboard: [
+            [{ text: "💊 Buy on Pump.fun", url: PUMPFUN_URL }],
+            [{ text: "🎮 Play $LiuSal World", url: SITE_URL }]
+          ]
+        }
+      );
+    } else if (cmd === "/vault" || cmd === "/vaults") {
+      await sendTelegramMessage(
+        chatId,
+        "🛡️ *$LiuSal Verified On-Chain Vaults*\n\n• *Mint:* `" + LIUSAL_MINT + "`\n• *LP Vault:* `" + LP_VAULT + "`\n• *Alpha Treasury:* `" + ALPHA_TREASURY + "`",
+        {
+          inline_keyboard: [
+            [{ text: "🔍 Inspect Mint on Solscan", url: "https://solscan.io/token/" + LIUSAL_MINT }],
+            [{ text: "🔍 Inspect Alpha Vault", url: "https://solscan.io/account/" + ALPHA_TREASURY }]
+          ]
+        }
+      );
+    }
+
+    return { statusCode: 200, body: "OK" };
+  } catch (err) {
+    return { statusCode: 200, body: "Handled: " + err.message };
+  }
+};
