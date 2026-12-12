@@ -2,885 +2,995 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8" />
-<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-<title>$LiuSal 3D & AI FitCheck Studio — Virtual Try-On & Apparel Tech Pack</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>$LiuSal World — Complete 3D Fashion, CAD Pattern &amp; NFT Studio</title>
 <style>
   :root {
-    --bg: #07090f;
-    --panel: rgba(14, 19, 32, 0.94);
-    --card: rgba(20, 27, 45, 0.92);
-    --border: rgba(255, 255, 255, 0.11);
-    --emerald: #00f59b;
-    --cyan: #00d2ff;
-    --gold: #ffd166;
-    --violet: #a855f7;
+    --bg: #0b0e14;
+    --panel: #141923;
+    --card: #1b2230;
+    --border: #2b3548;
     --text: #f3f6fc;
-    --muted: #9aa7c2;
+    --muted: #9aa7bd;
+    --accent: #22c55e;
+    --accent2: #38bdf8;
+    --gold: #f59e0b;
   }
-  * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif; }
+  * { box-sizing: border-box; }
   body {
-    background: radial-gradient(circle at top center, #111936 0%, var(--bg) 68%);
+    margin: 0;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    background: var(--bg);
     color: var(--text);
-    min-height: 100vh;
-    padding: 14px 14px 86px;
+    font-size: 16px;
+    line-height: 1.5;
+    padding-bottom: 72px;
   }
-  .container { max-width: 980px; margin: 0 auto; }
-
-  /* Top Navigation Bar */
-  .topbar {
-    display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
-    gap: 10px; padding: 12px 16px; border-radius: 16px;
+  header {
+    background: linear-gradient(135deg, #111827, #0f172a);
+    border-bottom: 1px solid var(--border);
+    padding: 20px 16px;
+    text-align: center;
+  }
+  header h1 { margin: 0 0 6px; font-size: 24px; }
+  header p { margin: 0; color: var(--muted); font-size: 15px; }
+  .badge-bar { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; margin-top: 12px; }
+  .badge {
+    background: #1e293b; border: 1px solid var(--border); border-radius: 999px;
+    padding: 5px 12px; font-size: 13px; color: var(--accent2);
+  }
+  .container { max-width: 980px; margin: 0 auto; padding: 18px 14px; }
+  .section {
     background: var(--panel); border: 1px solid var(--border);
-    box-shadow: 0 12px 32px rgba(0,0,0,0.45); margin-bottom: 14px;
+    border-radius: 16px; padding: 18px; margin-bottom: 22px;
   }
-  .brand-title { font-size: 16px; font-weight: 800; letter-spacing: 0.3px; display: flex; align-items: center; gap: 8px; }
-  .brand-badge {
-    font-size: 11px; font-weight: 700; padding: 3px 8px; border-radius: 999px;
-    background: rgba(0,245,155,0.14); color: var(--emerald); border: 1px solid rgba(0,245,155,0.35);
+  .section-title {
+    margin: 0 0 12px; font-size: 19px; display: flex;
+    justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px;
   }
-  .nav-actions { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
-  .btn {
-    border: 1px solid var(--border); background: #141c30; color: var(--text);
-    padding: 8px 13px; border-radius: 11px; font-size: 12px; font-weight: 700;
-    cursor: pointer; text-decoration: none; display: inline-flex; align-items: center; gap: 6px;
-    transition: all 0.18s ease;
-  }
-  .btn:hover { border-color: var(--cyan); transform: translateY(-1px); }
-  .btn-emerald { background: linear-gradient(135deg, #00f59b, #00c47a); color: #04130c; border: none; }
-  .btn-cyan { background: linear-gradient(135deg, #00d2ff, #3a7bd5); color: #03101a; border: none; }
-  .btn-gold { background: linear-gradient(135deg, #ffd166, #f59e0b); color: #191002; border: none; }
-  .btn-violet { background: linear-gradient(135deg, #a855f7, #7e22ce); color: #fff; border: none; }
-
-  /* Clear Tier Benefits Strip ($5 vs $25) */
-  .tier-banner {
-    display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-    gap: 10px; margin-bottom: 14px;
-  }
+  .tiers { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 14px; }
   .tier-card {
-    background: var(--card); border: 1px solid var(--border); border-radius: 15px;
-    padding: 13px 15px; display: flex; flex-direction: column; justify-content: space-between; gap: 10px;
+    background: var(--card); border: 2px solid var(--border);
+    border-radius: 14px; padding: 16px; cursor: pointer;
   }
-  .tier-card.soulbound { border-color: rgba(0, 245, 155, 0.35); background: linear-gradient(145deg, rgba(0,245,155,0.08), rgba(14,19,32,0.95)); }
-  .tier-card.edition { border-color: rgba(255, 209, 102, 0.42); background: linear-gradient(145deg, rgba(255,209,102,0.10), rgba(14,19,32,0.95)); }
-  .tier-header { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
-  .tier-name { font-size: 14px; font-weight: 800; color: #fff; }
-  .tier-price { font-size: 12px; font-weight: 800; padding: 3px 9px; border-radius: 8px; background: rgba(255,255,255,0.09); color: var(--emerald); }
-  .tier-card.edition .tier-price { color: var(--gold); }
-  .tier-perks { list-style: none; display: flex; flex-direction: column; gap: 4px; font-size: 12px; color: #d5def0; }
-  .tier-perks li::before { content: "✓ "; color: var(--emerald); font-weight: 800; }
-  .tier-card.edition .tier-perks li::before { color: var(--gold); }
+  .tier-card.active { border-color: var(--accent); background: #162622; }
+  .tier-price { font-size: 22px; font-weight: 800; color: var(--accent); margin: 4px 0 8px; }
+  .tier-list { margin: 0; padding-left: 18px; color: var(--muted); font-size: 14px; }
+  .tier-list li { margin-bottom: 5px; }
 
-  /* Studio Tab Bar */
-  .studio-tabs {
-    display: grid; grid-template-columns: 1fr 1fr; gap: 8px;
-    background: var(--panel); padding: 6px; border-radius: 14px;
-    border: 1px solid var(--border); margin-bottom: 14px;
-  }
+  .tabs { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 16px; }
   .tab-btn {
-    padding: 11px 12px; border-radius: 10px; border: none; background: transparent;
-    color: var(--muted); font-size: 13px; font-weight: 800; cursor: pointer;
-    display: flex; align-items: center; justify-content: center; gap: 7px; transition: 0.2s;
+    flex: 1; min-width: 145px; padding: 12px 10px; border-radius: 12px;
+    border: 1px solid var(--border); background: var(--card); color: var(--text);
+    font-size: 14px; font-weight: 700; cursor: pointer;
   }
-  .tab-btn.active {
-    background: linear-gradient(135deg, rgba(0,210,255,0.22), rgba(0,245,155,0.18));
-    color: #fff; border: 1px solid rgba(0,245,155,0.4);
+  .tab-btn.active { background: var(--accent); color: #051b0d; border-color: var(--accent); }
+
+  .stage-wrap {
+    background: radial-gradient(circle at 50% 35%, #1e293b 0%, #090d16 100%);
+    border: 1px solid var(--border); border-radius: 16px; padding: 12px; text-align: center;
   }
-  .tab-panel { display: none; }
-  .tab-panel.active { display: block; }
-
-  /* Studio Grid */
-  .studio-grid { display: grid; grid-template-columns: 1.05fr 0.95fr; gap: 14px; }
-  @media (max-width: 820px) { .studio-grid { grid-template-columns: 1fr; } }
-
-  .panel {
-    background: var(--panel); border: 1px solid var(--border); border-radius: 16px;
-    padding: 15px; display: flex; flex-direction: column; gap: 12px;
+  canvas, svg.cad-preview { max-width: 100%; height: auto; border-radius: 12px; display: block; margin: 0 auto; }
+  .controls-grid {
+    display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 14px; margin-top: 16px;
   }
-  .section-label { font-size: 12px; font-weight: 800; text-transform: uppercase; letter-spacing: 0.6px; color: var(--cyan); }
-
-  /* Base Model Pills */
-  .pill-row { display: flex; flex-wrap: wrap; gap: 7px; }
+  .control-box {
+    background: var(--card); border: 1px solid var(--border);
+    border-radius: 12px; padding: 12px;
+  }
+  .control-box label {
+    display: block; font-weight: 700; font-size: 14px; margin-bottom: 8px; color: var(--accent2);
+  }
+  .pill-row { display: flex; flex-wrap: wrap; gap: 6px; }
   .pill {
-    padding: 7px 11px; border-radius: 10px; border: 1px solid var(--border);
-    background: #12192b; color: #dbe4f7; font-size: 12px; font-weight: 700; cursor: pointer;
+    padding: 8px 11px; border-radius: 10px; border: 1px solid var(--border);
+    background: #111622; color: var(--text); font-size: 14px; cursor: pointer;
   }
-  .pill.active { background: rgba(0,245,155,0.16); border-color: var(--emerald); color: var(--emerald); }
-
-  /* 3D Interactive Stage */
-  .stage-box {
-    position: relative; width: 100%; height: 390px; border-radius: 16px;
-    background: radial-gradient(circle at 50% 35%, #1c2847 0%, #090d18 82%);
-    border: 1px solid rgba(0,210,255,0.28); overflow: hidden;
-    display: flex; align-items: center; justify-content: center;
-    user-select: none; touch-action: pan-y;
+  .pill.active { border-color: var(--accent); background: #143322; color: #86efac; font-weight: 700; }
+  .swatch-row { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 10px; }
+  .swatch { width: 30px; height: 30px; border-radius: 50%; border: 2px solid #fff3; cursor: pointer; }
+  input[type="text"], select, textarea {
+    width: 100%; background: #0e131d; border: 1px solid var(--border);
+    border-radius: 10px; color: var(--text); font-size: 16px; padding: 10px 12px;
   }
-  .stage-grid-floor {
-    position: absolute; bottom: -20px; width: 150%; height: 120px;
-    background-image: linear-gradient(rgba(0,245,155,0.18) 1px, transparent 1px),
-                      linear-gradient(90deg, rgba(0,245,155,0.18) 1px, transparent 1px);
-    background-size: 28px 28px;
-    transform: perspective(260px) rotateX(68deg); pointer-events: none;
+  textarea { min-height: 115px; resize: vertical; }
+  input[type="color"] { width: 48px; height: 34px; border: none; background: transparent; cursor: pointer; }
+  .btn-primary {
+    background: var(--accent); color: #05200e; border: none; border-radius: 12px;
+    padding: 14px 18px; font-size: 16px; font-weight: 800; cursor: pointer; width: 100%;
   }
-  .stage-badge {
-    position: absolute; top: 10px; left: 10px; z-index: 4;
-    font-size: 11px; font-weight: 800; padding: 4px 9px; border-radius: 8px;
-    background: rgba(7,9,15,0.78); border: 1px solid var(--border); color: var(--emerald);
+  .btn-secondary {
+    background: #1e293b; color: var(--text); border: 1px solid var(--border); border-radius: 12px;
+    padding: 12px 16px; font-size: 15px; font-weight: 700; cursor: pointer; width: 100%;
   }
-  .stage-rotate-hint {
-    position: absolute; bottom: 10px; right: 10px; z-index: 4;
-    font-size: 11px; color: var(--muted); background: rgba(7,9,15,0.75);
-    padding: 4px 8px; border-radius: 8px; border: 1px solid var(--border);
+  .btn-secondary:disabled { opacity: 0.45; cursor: not-allowed; }
+  .btn-gold {
+    background: var(--gold); color: #1f1300; border: none; border-radius: 12px;
+    padding: 13px 16px; font-size: 15px; font-weight: 800; cursor: pointer; width: 100%;
   }
-  .turntable {
-    position: relative; width: 250px; height: 340px;
-    display: flex; align-items: center; justify-content: center;
-    transition: transform 0.08s ease-out;
+  .summary-row {
+    display: flex; justify-content: space-between; padding: 8px 0;
+    border-bottom: 1px solid var(--border); font-size: 15px;
   }
-  #baseCharacterVisual {
-    max-width: 100%; max-height: 100%; object-fit: contain;
-    filter: drop-shadow(0 18px 24px rgba(0,0,0,0.7));
+  .summary-row.total { font-size: 18px; font-weight: 800; color: var(--accent); border-bottom: none; }
+  .status-pill { font-size: 13px; padding: 4px 10px; border-radius: 999px; background: #143322; color: #86efac; }
+  pre.json-box {
+    background: #090d16; border: 1px solid var(--border); border-radius: 10px;
+    padding: 12px; font-size: 13px; color: #86efac; overflow-x: auto; text-align: left;
   }
-  #garmentOverlay {
-    position: absolute; width: 145px; top: 96px; left: 50%;
-    transform: translateX(-50%); pointer-events: none;
-    filter: drop-shadow(0 8px 14px rgba(0,0,0,0.55));
-    display: none;
+  @media print {
+    body * { visibility: hidden; }
+    #printableTechPack, #printableTechPack * { visibility: visible; }
+    #printableTechPack { position: absolute; left: 0; top: 0; width: 100%; background: #fff; color: #000; }
   }
-  #aiResultImg {
-    display: none; width: 100%; height: 100%; object-fit: contain; z-index: 3;
-    background: #080b14;
-  }
-
-  /* Sliders & Prompt */
-  .slider-group { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
-  .slider-item { background: #101626; padding: 9px 11px; border-radius: 11px; border: 1px solid var(--border); }
-  .slider-item label { display: flex; justify-content: space-between; font-size: 11px; color: var(--muted); margin-bottom: 5px; font-weight: 700; }
-  .slider-item input[type="range"] { width: 100%; accent-color: var(--emerald); }
-
-  textarea, input[type="text"], input[type="number"], select {
-    width: 100%; background: #0d1322; border: 1px solid var(--border);
-    color: #fff; border-radius: 11px; padding: 10px 12px; font-size: 13px;
-  }
-  textarea { min-height: 64px; resize: vertical; }
-
-  .swatches { display: flex; flex-wrap: wrap; gap: 7px; }
-  .swatch {
-    width: 28px; height: 28px; border-radius: 8px; border: 2px solid transparent;
-    cursor: pointer; transition: 0.15s;
-  }
-  .swatch.active { border-color: #fff; transform: scale(1.1); }
-
-  .status-bar {
-    font-size: 12px; padding: 9px 12px; border-radius: 10px;
-    background: rgba(0,210,255,0.1); border: 1px solid rgba(0,210,255,0.3); color: #d8f3ff;
-  }
-
-  /* TAB 2: Pattern / CAD / Tech Pack & Sample Production */
-  .cad-hero {
-    background: linear-gradient(135deg, rgba(0,210,255,0.12), rgba(168,85,247,0.12));
-    border: 1px solid rgba(0,210,255,0.32); border-radius: 16px; padding: 16px;
-    margin-bottom: 14px; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px;
-  }
-  .cad-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 12px; margin-bottom: 14px; }
-  .cad-card {
-    background: var(--panel); border: 1px solid var(--border); border-radius: 15px;
-    padding: 15px; display: flex; flex-direction: column; justify-content: space-between; gap: 10px;
-  }
-  .cad-card h3 { font-size: 15px; font-weight: 800; color: #fff; }
-  .cad-price-tag { font-size: 20px; font-weight: 900; color: var(--emerald); }
-  .cad-sub { font-size: 12px; color: var(--muted); line-height: 1.45; }
-  .cad-specs { font-size: 12px; color: #d9e2f5; list-style: none; display: flex; flex-direction: column; gap: 5px; }
-  .cad-specs li::before { content: "• "; color: var(--cyan); font-weight: 900; }
-
-  .calculator-box {
-    background: var(--panel); border: 1px solid rgba(255,209,102,0.35); border-radius: 16px;
-    padding: 16px; display: grid; grid-template-columns: 1.1fr 0.9fr; gap: 14px;
-  }
-  @media (max-width: 780px) { .calculator-box { grid-template-columns: 1fr; } }
-  .quote-summary {
-    background: #0c1220; border: 1px solid var(--border); border-radius: 13px;
-    padding: 14px; display: flex; flex-direction: column; justify-content: space-between; gap: 10px;
-  }
-  .quote-line { display: flex; justify-content: space-between; font-size: 13px; color: #cfd9ee; }
-  .quote-total { display: flex; justify-content: space-between; font-size: 17px; font-weight: 900; color: var(--gold); border-top: 1px solid var(--border); padding-top: 9px; }
-
-  /* Verified Seed Vaults Footer */
-  .vault-footer {
-    margin-top: 18px; padding: 12px 15px; border-radius: 14px;
-    background: rgba(11, 15, 26, 0.92); border: 1px solid var(--border);
-    font-size: 11px; color: var(--muted); display: flex; flex-wrap: wrap; gap: 10px; justify-content: space-between;
-  }
-  .vault-footer code { color: var(--emerald); font-family: monospace; }
 </style>
 </head>
 <body>
+
+<header>
+  <h1>$LiuSal World — Complete 3D Fashion, CAD &amp; NFT Studio</h1>
+  <p>3D Fabric Space • AI Image Swap • 2D CAD Patterns &amp; Tech Pack • .STL / .GLB 3D Print • NFT Metadata</p>
+  <div class="badge-bar">
+    <span class="badge">Auto-Saved Locally</span>
+    <span class="badge">25% OFF in $LiuSal</span>
+    <span class="badge">15% Creator Resale Royalty</span>
+    <span class="badge">5 Free Revisions ($5 After)</span>
+  </div>
+</header>
+
 <div class="container">
 
-  <!-- Top Navigation -->
-  <div class="topbar">
-    <div class="brand-title">
-      <span>👽 $LiuSal 3D & AI FitCheck Studio</span>
-      <span class="brand-badge">LIVE ON CLOUDFLARE</span>
-    </div>
-    <div class="nav-actions">
-      <a href="/index.html" class="btn">← Camo RV World</a>
-      <button id="connectWalletBtn" class="btn btn-cyan" onclick="connectFitWallet()">Connect Wallet</button>
-      <a href="https://t.me/+DdudZf4w4vFkMzgx" target="_blank" class="btn btn-gold">Alpha VIP ($25)</a>
-    </div>
-  </div>
-
-  <!-- Clear Tier Value Proposition ($5 Soulbound vs $25 111-Edition) -->
-  <div class="tier-banner">
-    <div class="tier-card soulbound">
-      <div>
-        <div class="tier-header">
-          <span class="tier-name">🧬 Personal Soulbound Fit NFT</span>
-          <span class="tier-price">$5 in $LiuSal</span>
-        </div>
-        <ul class="tier-perks" style="margin-top:8px;">
-          <li><strong>Permanent Wardrobe Lock:</strong> Binds your custom 3D/AI outfit directly to your wallet forever (non-transferable).</li>
-          <li><strong>In-World Avatar Wear:</strong> Unlocks your custom fit inside $LiuSal World & FitCheck Showcase.</li>
-          <li><strong>Sample Order Credit:</strong> Credits $5 toward your Cut & Sew Pattern / Sample order.</li>
+  <!-- STEP 1: BUSINESS PLAN TIERS -->
+  <div class="section">
+    <h2 class="section-title">
+      <span>1. Business Plan Levels &amp; Creator Perks</span>
+      <span class="status-pill" id="saveIndicator">Progress Saved</span>
+    </h2>
+    <div class="tiers" id="tierCards">
+      <div class="tier-card" data-tier="burn" data-price="2">
+        <strong>Burn-to-Flex Alpha Pass</strong>
+        <div class="tier-price">$2 <small style="font-size:13px;color:var(--muted)">in $LiuSal</small></div>
+        <ul class="tier-list">
+          <li>Unlocks 1 of 6 Alpha Holder Passes</li>
+          <li>Collect all 6 passes = <strong>FREE IRL Merch</strong></li>
+          <li>Full 3D preview + auto-saved workspace</li>
         </ul>
       </div>
-      <button class="btn btn-emerald" style="width:100%; justify-content:center;" onclick="mintFitTier('soulbound', 5)">
-        Mint Soulbound Fit ($5 $LiuSal)
-      </button>
-    </div>
-
-    <div class="tier-card edition">
-      <div>
-        <div class="tier-header">
-          <span class="tier-name">👑 Creator 111-Cap Drop Edition</span>
-          <span class="tier-price">$25 in $LiuSal</span>
-        </div>
-        <ul class="tier-perks" style="margin-top:8px;">
-          <li><strong>Tradeable 111-Supply Collection:</strong> Mints a transferable limited-edition wearable NFT you can sell or gift.</li>
-          <li><strong>Royalty & Storefront Eligible:</strong> Feature your design in the $LiuSal RV Pop-Up Shop drop rotation.</li>
-          <li><strong>VIP Alpha Group + Priority CAD Review:</strong> Includes Private Alpha access & priority sample review.</li>
+      <div class="tier-card active" data-tier="soulbound" data-price="5">
+        <strong>Personal Soulbound Fit NFT</strong>
+        <div class="tier-price">$5 <small style="font-size:13px;color:var(--muted)">1-of-1 Bound</small></div>
+        <ul class="tier-list">
+          <li>Unlocks clean PNG, CAD, .STL/.GLB &amp; NFT files</li>
+          <li>Includes <strong>$5 credit</strong> toward physical sample</li>
+          <li><strong>5 free revisions</strong> on your build ($5 after)</li>
         </ul>
       </div>
-      <button class="btn btn-gold" style="width:100%; justify-content:center;" onclick="mintFitTier('edition111', 25)">
-        Mint 111-Cap Creator Drop ($25 $LiuSal)
-      </button>
+      <div class="tier-card" data-tier="creator" data-price="25">
+        <strong>Creator 111-Cap Drop Edition</strong>
+        <div class="tier-price">$25 <small style="font-size:13px;color:var(--muted)">Commercial Drop</small></div>
+        <ul class="tier-list">
+          <li>Mint up to 111 wearable NFT editions</li>
+          <li><strong>15% Creator Royalty</strong> to your wallet on every resale</li>
+          <li><strong>5 free revisions</strong> across items on your build</li>
+        </ul>
+      </div>
     </div>
   </div>
 
-  <!-- Studio Mode Tabs -->
-  <div class="studio-tabs">
-    <button class="tab-btn active" id="tabBtnTryon" onclick="switchStudioTab('tryon')">
-      ✨ 3D & AI Virtual Try-On Studio
-    </button>
-    <button class="tab-btn" id="tabBtnCad" onclick="switchStudioTab('cad')">
-      📐 Pattern, CAD & Physical Sample Lab
-    </button>
-  </div>
+  <!-- STEP 2: STANDALONE OR FULL PIPELINE STAGES -->
+  <div class="section">
+    <h2 class="section-title"><span>2. Design &amp; Production Stages (Use Together or Separately)</span></h2>
+    <div class="tabs">
+      <button class="tab-btn active" data-tab="stage3d">Stage 1: 3D Fabric &amp; AI Photo</button>
+      <button class="tab-btn" data-tab="stageCad">Stage 2: 2D CAD Pattern &amp; Tech Pack</button>
+      <button class="tab-btn" data-tab="stagePrint">Stage 3: 3D Print (.STL / .GLB)</button>
+      <button class="tab-btn" data-tab="stageNft">Stage 4: NFT Metadata &amp; Traits</button>
+    </div>
 
-  <!-- TAB 1: 3D & AI FITCHECK STUDIO -->
-  <div class="tab-panel active" id="tabPanelTryon">
-    <div class="studio-grid">
-      <!-- Left: 3D Rotatable Stage -->
-      <div class="panel">
-        <div style="display:flex; justify-content:space-between; align-items:center;">
-          <span class="section-label">1. Select Base Model or Upload Photo</span>
-          <span style="font-size:11px; color:var(--muted);" id="rotReadout">Angle: 0°</span>
+    <!-- STAGE 1: 3D GARMENT SPACE & AI PHOTO SWAP -->
+    <div class="stage-panel" id="panel-stage3d">
+      <div class="pill-row" style="margin-bottom:12px;">
+        <button class="pill active" id="modeSpaceBtn" onclick="setSubMode('space')">3D Garment &amp; Fabric Space (CLO/Blender Drape)</button>
+        <button class="pill" id="modeGenBtn" onclick="setSubMode('generator')">3D AI Image Generator (Promo &amp; Photo Swap)</button>
+      </div>
+
+      <div class="stage-wrap">
+        <canvas id="stageCanvas" width="640" height="500"></canvas>
+        <div style="margin-top:10px;display:flex;gap:10px;align-items:center;justify-content:center;flex-wrap:wrap;">
+          <span style="font-size:14px;color:var(--muted);">360° Spin:</span>
+          <input type="range" id="rotateSlider" min="-180" max="180" value="0" style="max-width:200px;" />
+          <button class="pill" id="flowToggleBtn" onclick="toggleFlow()">Drape Physics: ON</button>
+        </div>
+      </div>
+
+      <div class="controls-grid">
+        <div class="control-box">
+          <label>Character Model</label>
+          <div class="pill-row" id="charPills">
+            <button class="pill active" data-char="human">Realistic Human</button>
+            <button class="pill" data-char="alien">Male Alien</button>
+            <button class="pill" data-char="robe">Pink Robe &amp; Bag</button>
+            <button class="pill" data-char="photo">+ My Photo</button>
+          </div>
+          <input type="file" id="charPhotoInput" accept="image/*" style="display:none;" />
         </div>
 
-        <div class="pill-row" id="modelPills">
-          <button class="pill active" onclick="selectBaseModel('human', this)">🧍 Realistic Human</button>
-          <button class="pill" onclick="selectBaseModel('alien', this)">👽 Male Alien</button>
-          <button class="pill" onclick="selectBaseModel('robe', this)">🧥 Pink Robe & Bag</button>
-          <label class="pill" style="cursor:pointer;">
-            📸 + My Photo
-            <input type="file" accept="image/*" style="display:none;" onchange="handleUserPhotoUpload(event)" />
+        <div class="control-box">
+          <label>3D Garment Piece</label>
+          <div class="pill-row" id="garmentPills">
+            <button class="pill active" data-garment="hoodie">Heavy Hoodie</button>
+            <button class="pill" data-garment="jacket">Bomber Jacket</button>
+            <button class="pill" data-garment="tee">Boxy Tee</button>
+            <button class="pill" data-garment="pants">Cargo Pants</button>
+          </div>
+        </div>
+
+        <div class="control-box">
+          <label>Fabric &amp; Surface Texture</label>
+          <div class="pill-row" id="fabricPills">
+            <button class="pill active" data-fabric="fleece">Heavy Fleece</button>
+            <button class="pill" data-fabric="leather">Nappa Leather</button>
+            <button class="pill" data-fabric="silk">Liquid Silk</button>
+            <button class="pill" data-fabric="denim">Raw Denim</button>
+            <button class="pill" data-fabric="ripstop">Ripstop Nylon</button>
+            <button class="pill" data-fabric="mesh">Tech Mesh</button>
+          </div>
+        </div>
+
+        <div class="control-box">
+          <label>Color Grade Box (Solid / Mixed / Gradient)</label>
+          <div class="swatch-row" id="vaultSwatches"></div>
+          <div class="pill-row" style="margin-bottom:8px;" id="gradeModePills">
+            <button class="pill active" data-grade="solid">Solid</button>
+            <button class="pill" data-grade="mixed">2-Color Mix</button>
+            <button class="pill" data-grade="gradient">Gradient</button>
+          </div>
+          <div style="display:flex;align-items:center;gap:12px;">
+            <div><small style="color:var(--muted);display:block;">Primary</small><input type="color" id="color1Picker" value="#1b4332" /></div>
+            <div><small style="color:var(--muted);display:block;">Secondary</small><input type="color" id="color2Picker" value="#111827" /></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="control-box" style="margin-top:14px;">
+        <label>Upload Photo / Garment Graphic (Auto Transparent Background onto Character)</label>
+        <div style="display:flex;flex-wrap:wrap;gap:10px;align-items:center;">
+          <input type="file" id="artUploadInput" accept="image/*" />
+          <label style="margin:0;font-size:13px;color:var(--muted);">BG Cutout Sensitivity:
+            <input type="range" id="bgThreshold" min="15" max="120" value="48" style="width:130px;vertical-align:middle;" />
           </label>
-        </div>
-
-        <div class="stage-box" id="stageBox">
-          <span class="stage-badge" id="stageModeLabel">3D INTERACTIVE TURNTABLE</span>
-          <div class="stage-grid-floor"></div>
-          <div class="turntable" id="turntable">
-            <img id="baseCharacterVisual" alt="3D Base Character" />
-            <img id="garmentOverlay" alt="2D Garment Overlay" />
-          </div>
-          <img id="aiResultImg" alt="AI Fitted Render" />
-          <span class="stage-rotate-hint">↔ Drag or use slider to rotate 360°</span>
-        </div>
-
-        <div class="slider-group">
-          <div class="slider-item">
-            <label><span>360° Turn Angle</span><span id="angleVal">0°</span></label>
-            <input type="range" id="angleSlider" min="-180" max="180" value="0" oninput="update3DTransform()" />
-          </div>
-          <div class="slider-item">
-            <label><span>3D Torso Wrap</span><span id="wrapVal">76%</span></label>
-            <input type="range" id="wrapSlider" min="45" max="115" value="76" oninput="update3DTransform()" />
-          </div>
-          <div class="slider-item">
-            <label><span>Shoulder Y-Anchor</span><span id="yVal">96px</span></label>
-            <input type="range" id="ySlider" min="55" max="165" value="96" oninput="update3DTransform()" />
-          </div>
-          <div class="slider-item">
-            <label><span>3D Cylinder Curve</span><span id="curveVal">18°</span></label>
-            <input type="range" id="curveSlider" min="0" max="42" value="18" oninput="update3DTransform()" />
-          </div>
+          <button class="pill" onclick="clearUploadedArt()">Remove Overlay</button>
         </div>
       </div>
 
-      <!-- Right: Garment Upload, Colorways & AI Tailoring -->
-      <div class="panel">
-        <span class="section-label">2. Upload Garment & 8-Colorway Vault</span>
+      <div class="control-box" style="margin-top:14px;">
+        <label for="designPrompt">Designer Tailoring &amp; Pattern Prompt</label>
+        <textarea id="designPrompt" placeholder="Describe your garment cut, fabric weight, distressed wash, camo placement, or promo scene..."></textarea>
+      </div>
+    </div>
 
-        <label class="btn btn-cyan" style="justify-content:center; padding:11px; cursor:pointer;">
-          👕 + Upload Shirt / Hoodie / Jacket Image (Auto-Cleans Background)
-          <input type="file" accept="image/*" style="display:none;" onchange="handleGarmentUpload(event)" />
+    <!-- STAGE 2: 2D FLAT, GRADED CAD PATTERN & PRINTABLE TECH PACK -->
+    <div class="stage-panel" id="panel-stageCad" style="display:none;">
+      <div class="controls-grid" style="margin-top:0;margin-bottom:14px;">
+        <div class="control-box">
+          <label>Pattern Size Grading</label>
+          <div class="pill-row" id="sizePills">
+            <button class="pill" data-size="XS">XS</button>
+            <button class="pill" data-size="S">S</button>
+            <button class="pill active" data-size="M">M</button>
+            <button class="pill" data-size="L">L</button>
+            <button class="pill" data-size="XL">XL</button>
+            <button class="pill" data-size="2XL">2XL</button>
+          </div>
+        </div>
+        <div class="control-box">
+          <label>Factory GSM &amp; Stitch Spec</label>
+          <input type="text" id="gsmInput" value="480 GSM Heavyweight Cut &amp; Sew • Double-Needle Coverstitch" />
+        </div>
+      </div>
+
+      <div id="printableTechPack" class="control-box" style="background:#0f141e;">
+        <h3 style="margin:0 0 8px;color:var(--accent2);">$LIUSAL FACTORY TECH PACK &amp; 2D SEWING PATTERN</h3>
+        <div id="techPackMeta" style="font-size:14px;color:var(--muted);margin-bottom:12px;"></div>
+        <svg id="cadSvg" class="cad-preview" viewBox="0 0 680 340" xmlns="http://www.w3.org/2000/svg"></svg>
+      </div>
+
+      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px;margin-top:12px;">
+        <button class="btn-secondary paid-lock" onclick="downloadCadSVG()" disabled>Download 2D Pattern (.SVG / CAD)</button>
+        <button class="btn-secondary paid-lock" onclick="window.print()" disabled>Print Factory Tech Pack (.PDF)</button>
+      </div>
+    </div>
+
+    <!-- STAGE 3: 3D PRINT (.STL) & METAVERSE AVATAR (.GLB) -->
+    <div class="stage-panel" id="panel-stagePrint" style="display:none;">
+      <div class="controls-grid" style="margin-top:0;">
+        <div class="control-box">
+          <label>3D Sculpt / Print Target</label>
+          <div class="pill-row" id="sculptPills">
+            <button class="pill active" data-sculpt="alien_figure">LiuSal Alien Toy Figurine (STL)</button>
+            <button class="pill" data-sculpt="garment_bust">3D Draped Garment Bust (GLB)</button>
+            <button class="pill" data-sculpt="chain_charm">Logo Chain Pendant (STL)</button>
+          </div>
+        </div>
+        <div class="control-box">
+          <label>Print Scale &amp; Wall Spec</label>
+          <input type="text" id="printSpecInput" value="150mm Height • Manifold Watertight Mesh • 2.0mm Wall" />
+        </div>
+      </div>
+      <div class="control-box" style="margin-top:14px;">
+        <p style="margin:0 0 10px;color:var(--muted);font-size:14px;">
+          Generates real watertight ASCII <strong>.STL</strong> geometry for 3D printers (resin/FDM) or a valid binary <strong>.GLB</strong> 3D mesh for Blender, CLO3D, and game engines.
+        </p>
+        <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px;">
+          <button class="btn-secondary paid-lock" onclick="downloadSTL()" disabled>Download 3D Print File (.STL)</button>
+          <button class="btn-secondary paid-lock" onclick="downloadGLB()" disabled>Download 3D Avatar/Cloth Mesh (.GLB)</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- STAGE 4: NFT METADATA & TRAIT PROPERTIES BUILDER -->
+    <div class="stage-panel" id="panel-stageNft" style="display:none;">
+      <div class="controls-grid" style="margin-top:0;">
+        <div class="control-box">
+          <label>NFT Collection / Item Name</label>
+          <input type="text" id="nftNameInput" value="LiuSal Alien Heavy Hoodie #001" />
+        </div>
+        <div class="control-box">
+          <label>Creator Payout Wallet (15% Resale Royalty)</label>
+          <input type="text" id="creatorWalletInput" placeholder="Enter Solana wallet address (e.g. 8Axm...L1HU)" />
+        </div>
+        <div class="control-box">
+          <label>Custom Trait #1 (Fabric / Edition)</label>
+          <input type="text" id="trait1Input" value="RV Pop-Up Exclusive" />
+        </div>
+        <div class="control-box">
+          <label>Custom Trait #2 (Special Detail)</label>
+          <input type="text" id="trait2Input" value="Glow Alien Emblem" />
+        </div>
+      </div>
+      <div class="control-box" style="margin-top:14px;">
+        <label>Live Metaplex NFT Metadata Preview (JSON)</label>
+        <pre class="json-box" id="nftJsonPreview"></pre>
+        <button class="btn-secondary paid-lock" onclick="downloadNFTJson()" disabled>Download Mint-Ready NFT Metadata (.JSON)</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- STEP 3: LIVE CLIENT COST BREAKDOWN, PAYMENT GATE & 5 REVISIONS -->
+  <div class="section">
+    <h2 class="section-title"><span>3. Live Client Cost Breakdown &amp; Unlock</span></h2>
+
+    <div class="control-box" style="margin-bottom:14px;">
+      <label>Add Optional Digital Files or Physical Sample (Auto-Calculated)</label>
+      <div class="pill-row" id="addonPills">
+        <button class="pill" data-addon="cad" data-cost="7">+ CAD File ($7)</button>
+        <button class="pill" data-addon="pattern" data-cost="12">+ Sewing Pattern ($12)</button>
+        <button class="pill" data-addon="glb" data-cost="15">+ 3D .GLB / .STL ($15)</button>
+        <button class="pill" data-addon="techpack" data-cost="19">+ Full Tech Pack ($19)</button>
+        <button class="pill" data-addon="sample" data-cost="200">+ IRL Cut &amp; Sew Sample ($200)</button>
+      </div>
+      <div style="margin-top:10px;">
+        <label style="display:inline-flex;align-items:center;gap:8px;cursor:pointer;color:var(--text);">
+          <input type="checkbox" id="payWithToken" checked />
+          Pay with <strong>$LiuSal Token</strong> (Applies automatic <strong>25% OFF</strong>)
         </label>
-
-        <div>
-          <div style="font-size:11px; color:var(--muted); margin-bottom:6px; font-weight:700;">8-Colorway Studio Dye Vault (<span id="selectedColorName">Original</span>)</div>
-          <div class="swatches" id="swatchRow"></div>
-        </div>
-
-        <span class="section-label">3. Designer Tailoring Prompt</span>
-        <div class="pill-row">
-          <button class="pill" onclick="appendPromptTag('Oversized boxy streetwear fit')">+ Oversized Boxy</button>
-          <button class="pill" onclick="appendPromptTag('Cropped waist with heavy 480gsm cotton drape')">+ Cropped Heavyweight</button>
-          <button class="pill" onclick="appendPromptTag('Realistic 3D fabric folds, stitching seams, studio rim lighting')">+ 3D Folds & Seams</button>
-          <button class="pill" onclick="appendPromptTag('Keep face, pose, and accessories intact')">+ Keep Accessories</button>
-        </div>
-
-        <textarea id="designerPrompt" placeholder="Describe fabric weight, fit, distressing, or print placement (e.g. '480gsm washed charcoal hoodie with puff print chest logo')..."></textarea>
-
-        <button class="btn btn-emerald" style="width:100%; justify-content:center; padding:12px; font-size:13px;" onclick="runAiClothingSwap(false)">
-          ✨ Generate Realistic AI Outfit Swap (3D Body Fit)
-        </button>
-
-        <div style="display:grid; grid-template-columns: 1fr 1fr; gap:8px;">
-          <button class="btn btn-violet" style="justify-content:center;" onclick="runAiClothingSwap(true)">
-            🎨 Refine AI Render
-          </button>
-          <button class="btn" style="justify-content:center;" onclick="resetTo3DControls()">
-            ← Back to 3D Stage
-          </button>
-        </div>
-
-        <button class="btn" style="width:100%; justify-content:center;" onclick="downloadCurrentRender()">
-          ⬇️ Download High-Res Render PNG
-        </button>
-
-        <div class="status-bar" id="studioStatus">
-          Ready: Select a 3D base model or upload your photo, add a garment, and tap <strong>Generate Realistic AI Outfit Swap</strong>.
-        </div>
       </div>
     </div>
+
+    <div id="costBreakdown"></div>
+
+    <div style="display:grid;grid-template-columns:1fr;gap:10px;margin-top:14px;">
+      <button class="btn-primary" onclick="confirmPayment()">Confirm Payment &amp; Unlock All Clean Downloads</button>
+      <button class="btn-secondary paid-lock" onclick="downloadCleanPNG()" disabled>Download Clean High-Res 3D PNG (Locked Until Paid)</button>
+      <button class="btn-gold" id="revisionBtn" onclick="useRevision()" style="display:none;">Submit Revision on This Build (5 Included Free, $5 After)</button>
+    </div>
+    <p id="revisionStatus" style="margin:10px 0 0;font-size:14px;color:var(--muted);"></p>
   </div>
 
-  <!-- TAB 2: PATTERN, CAD & PHYSICAL SAMPLE PRODUCTION LAB -->
-  <div class="tab-panel" id="tabPanelCad">
-    <div class="cad-hero">
-      <div>
-        <div style="font-size:16px; font-weight:900; color:#fff;">📐 $LiuSal Cut & Sew Pattern, CAD & Sample Production</div>
-        <div style="font-size:12px; color:#d2dcf2; margin-top:4px;">
-          Turn your 3D FitCheck concept into factory-ready DXF/CLO3D patterns, graded tech packs, and physical cut-and-sew samples shipped to your door.
-        </div>
-      </div>
-      <span class="brand-badge">FACTORY-DIRECT PRODUCTION</span>
-    </div>
-
-    <!-- 3 Clear Production Packages -->
-    <div class="cad-grid">
-      <div class="cad-card">
-        <div>
-          <div style="display:flex; justify-content:space-between; align-items:center;">
-            <h3>1. Tech Pack & Vector CAD</h3>
-            <span class="cad-price-tag">$75</span>
-          </div>
-          <p class="cad-sub" style="margin-top:6px;">Complete factory specification sheet ready for any cut-and-sew manufacturer.</p>
-          <ul class="cad-specs" style="margin-top:10px;">
-            <li>Front, back & side flat vector CAD callouts</li>
-            <li>Pantone color codes, fabric GSM & stitch specs</li>
-            <li>Print/embroidery placement & size chart (S–XXL)</li>
-            <li>Delivered in PDF + Adobe Illustrator (.AI) within 48 hrs</li>
-          </ul>
-        </div>
-        <button class="btn btn-cyan" style="width:100%; justify-content:center;" onclick="selectCadPreset('techpack', 75)">
-          Select Tech Pack ($75)
-        </button>
-      </div>
-
-      <div class="cad-card">
-        <div>
-          <div style="display:flex; justify-content:space-between; align-items:center;">
-            <h3>2. Graded DXF Pattern + 3D</h3>
-            <span class="cad-price-tag">$140</span>
-          </div>
-          <p class="cad-sub" style="margin-top:6px;">True-to-scale digital sewing patterns engineered for physical cutting tables.</p>
-          <ul class="cad-specs" style="margin-top:10px;">
-            <li>Plotter-ready DXF / AAMA & PDF tiled patterns</li>
-            <li>Full size grading across XS–XXL with seam allowances</li>
-            <li>CLO3D / Marvelous Designer tension & drape test</li>
-            <li>Includes full Tech Pack PDF</li>
-          </ul>
-        </div>
-        <button class="btn btn-violet" style="width:100%; justify-content:center;" onclick="selectCadPreset('pattern', 140)">
-          Select Graded CAD Pattern ($140)
-        </button>
-      </div>
-
-      <div class="cad-card" style="border-color:rgba(0,245,155,0.4);">
-        <div>
-          <div style="display:flex; justify-content:space-between; align-items:center;">
-            <h3>3. Physical Cut & Sew Sample</h3>
-            <span class="cad-price-tag">$240</span>
-          </div>
-          <p class="cad-sub" style="margin-top:6px;">Custom physical prototype sewn to your exact measurements & shipped tracked.</p>
-          <ul class="cad-specs" style="margin-top:10px;">
-            <li>Heavyweight 450–500gsm fleece, French terry, or twill</li>
-            <li>Custom woven neck label, screen/puff print, or embroidery</li>
-            <li>Includes Graded Pattern + Tech Pack files</li>
-            <li>7–12 business day sample turnaround + tracked shipping</li>
-          </ul>
-        </div>
-        <button class="btn btn-emerald" style="width:100%; justify-content:center;" onclick="selectCadPreset('sample', 240)">
-          Order Physical Sample ($240)
-        </button>
-      </div>
-    </div>
-
-    <!-- Custom Sample & CAD Order Builder -->
-    <div class="calculator-box">
-      <div style="display:flex; flex-direction:column; gap:10px;">
-        <div class="section-label">Configure Your Pattern / Sample Order</div>
-
-        <div>
-          <label style="font-size:11px; color:var(--muted); font-weight:700;">Garment Type</label>
-          <select id="cadGarmentType" onchange="recalcCadQuote()">
-            <option value="Heavyweight Hoodie (480gsm)">Heavyweight Hoodie (480gsm)</option>
-            <option value="Boxy Streetwear Tee (280gsm)">Boxy Streetwear Tee (280gsm)</option>
-            <option value="Cut & Sew Zip Jacket / Workwear">Cut & Sew Zip Jacket / Workwear</option>
-            <option value="Sweatpants / Cargo Bottoms">Sweatpants / Cargo Bottoms</option>
-            <option value="Custom Robe / Outerwear Piece">Custom Robe / Outerwear Piece</option>
-          </select>
-        </div>
-
-        <div style="display:grid; grid-template-columns: 1fr 1fr; gap:10px;">
-          <div>
-            <label style="font-size:11px; color:var(--muted); font-weight:700;">Package Tier</label>
-            <select id="cadPackageTier" onchange="recalcCadQuote()">
-              <option value="75">Tech Pack & Vector CAD ($75)</option>
-              <option value="140">Graded DXF Pattern + Tech Pack ($140)</option>
-              <option value="240" selected>Physical Cut & Sew Sample + CAD ($240)</option>
-            </select>
-          </div>
-          <div>
-            <label style="font-size:11px; color:var(--muted); font-weight:700;">Extra Physical Samples ($95 ea)</label>
-            <input type="number" id="cadExtraQty" min="0" max="20" value="0" oninput="recalcCadQuote()" />
-          </div>
-        </div>
-
-        <div>
-          <label style="font-size:11px; color:var(--muted); font-weight:700;">Contact Handle (Telegram @username or Email for CAD & Tracking)</label>
-          <input type="text" id="cadContactInput" placeholder="@yourhandle or designer@email.com" />
-        </div>
-
-        <div>
-          <label style="font-size:11px; color:var(--muted); font-weight:700;">Measurements, Fabric & Print Notes</label>
-          <textarea id="cadNotesInput" placeholder="List target chest/length measurements, fabric color, print placement, or attach your FitCheck render..."></textarea>
-        </div>
-      </div>
-
-      <div class="quote-summary">
-        <div style="display:flex; flex-direction:column; gap:9px;">
-          <div class="section-label">Production Cost Breakdown</div>
-          <div class="quote-line"><span>Selected Package:</span><strong id="qPackageLabel">Physical Sample + CAD</strong></div>
-          <div class="quote-line"><span>Base Package Cost:</span><span id="qBaseCost">$240.00</span></div>
-          <div class="quote-line"><span>Extra Sample Pieces:</span><span id="qExtraCost">$0.00</span></div>
-          <div class="quote-line"><span>Soulbound Holder Credit:</span><span style="color:var(--emerald);">-$5.00 (if minted)</span></div>
-          <div class="quote-total"><span>Estimated Total:</span><span id="qTotalCost">$240.00</span></div>
-          <div style="font-size:11px; color:var(--muted); line-height:1.45;">
-            Pay directly in <strong>$LiuSal / SOL</strong> to the verified Treasury Vault or send your spec sheet directly to the $LiuSal Production Desk on Telegram.
-          </div>
-        </div>
-
-        <div style="display:flex; flex-direction:column; gap:8px;">
-          <button class="btn btn-emerald" style="width:100%; justify-content:center; padding:12px;" onclick="submitCadOrderOnChain()">
-            🚀 Pay & Submit Sample / CAD Order
-          </button>
-          <button class="btn btn-gold" style="width:100%; justify-content:center;" onclick="sendCadQuoteToTelegram()">
-            ✈️ Send Quote Spec to @LiuSalAlphaBot
-          </button>
-        </div>
-      </div>
-    </div>
-  </div>
-
-  <!-- Verified Seed Vaults -->
-  <div class="vault-footer">
-    <span><strong>$LIUSAL VERIFIED VAULTS:</strong> Mint <code>E3CT...pump</code></span>
-    <span>LP <code>Gef1Ks...Pr8B</code></span>
-    <span>Alpha Treasury <code>9r58DckD4BEJYumdhyhGdSyyFeoYqUa3do5qQwz8c6jM</code></span>
-  </div>
 </div>
 
 <script>
-  const WORKER_BASE = "https://liusalworld.liusalnyc.workers.dev";
-  const TREASURY_WALLET = "9r58DckD4BEJYumdhyhGdSyyFeoYqUa3do5qQwz8c6jM";
+const VAULT_COLORS = [
+  { name: "Hunter Green", hex: "#1b4332" },
+  { name: "Crimson Red", hex: "#b91c1c" },
+  { name: "Jet Black", hex: "#111827" },
+  { name: "Pure White", hex: "#f8fafc" },
+  { name: "Royal Blue", hex: "#1d4ed8" },
+  { name: "Emerald Green", hex: "#15803d" },
+  { name: "Slate Grey", hex: "#64748b" },
+  { name: "Earth Brown", hex: "#5c4033" }
+];
 
-  const COLORWAYS = [
-    { name: "Original", hex: "#94a3b8", filter: "none" },
-    { name: "Emerald Camo", hex: "#00f59b", filter: "sepia(1) saturate(4) hue-rotate(95deg)" },
-    { name: "Cyber Violet", hex: "#a855f7", filter: "sepia(1) saturate(4) hue-rotate(235deg)" },
-    { name: "Obsidian Black", hex: "#1e293b", filter: "grayscale(1) brightness(0.45) contrast(1.3)" },
-    { name: "Solar Gold", hex: "#ffd166", filter: "sepia(1) saturate(4) hue-rotate(8deg)" },
-    { name: "Crimson Infrared", hex: "#ef4444", filter: "sepia(1) saturate(5) hue-rotate(315deg)" },
-    { name: "Arctic Cobalt", hex: "#00d2ff", filter: "sepia(1) saturate(4) hue-rotate(165deg)" },
-    { name: "Bone Cream", hex: "#f5f5dc", filter: "sepia(0.35) brightness(1.18)" }
-  ];
+const SIZE_SPECS = {
+  XS: { chest: "20.5 in", length: "25.5 in", sleeve: "23.0 in" },
+  S:  { chest: "21.5 in", length: "26.5 in", sleeve: "23.8 in" },
+  M:  { chest: "22.5 in", length: "27.5 in", sleeve: "24.5 in" },
+  L:  { chest: "23.5 in", length: "28.5 in", sleeve: "25.2 in" },
+  XL: { chest: "24.8 in", length: "29.5 in", sleeve: "26.0 in" },
+  "2XL": { chest: "26.0 in", length: "30.5 in", sleeve: "26.8 in" }
+};
 
-  let selectedColor = COLORWAYS[0];
-  let currentBaseDataUrl = "";
-  let currentGarmentDataUrl = "";
-  let currentAiResultDataUrl = "";
-  let connectedPubkey = null;
+let state = {
+  tier: "soulbound",
+  tierPrice: 5,
+  subMode: "space",
+  character: "human",
+  garment: "hoodie",
+  fabric: "fleece",
+  gradeMode: "solid",
+  color1: "#1b4332",
+  color2: "#111827",
+  rotation: 0,
+  flowOn: true,
+  bgThreshold: 48,
+  prompt: "",
+  size: "M",
+  gsm: "480 GSM Heavyweight Cut & Sew • Double-Needle Coverstitch",
+  sculpt: "alien_figure",
+  printSpec: "150mm Height • Manifold Watertight Mesh • 2.0mm Wall",
+  nftName: "LiuSal Alien Heavy Hoodie #001",
+  creatorWallet: "",
+  trait1: "RV Pop-Up Exclusive",
+  trait2: "Glow Alien Emblem",
+  addons: [],
+  payWithToken: true,
+  paid: false,
+  revisionsUsed: 0
+};
 
-  // Built-in SVG 3D Studio Mannequins (Crisp, Fast, Zero Broken External Images)
-  function buildMannequinSvg(type) {
-    if (type === "alien") {
-      return "data:image/svg+xml;utf8," + encodeURIComponent(`
-        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 260 360">
-          <defs>
-            <radialGradient id="skin" cx="45%" cy="30%" r="70%">
-              <stop offset="0%" stop-color="#6ee7b7"/><stop offset="65%" stop-color="#10b981"/><stop offset="100%" stop-color="#064e3b"/>
-            </radialGradient>
-            <linearGradient id="suit" x1="0" y1="0" x2="1" y2="1">
-              <stop offset="0%" stop-color="#1e293b"/><stop offset="100%" stop-color="#090d16"/>
-            </linearGradient>
-          </defs>
-          <ellipse cx="130" cy="342" rx="66" ry="12" fill="rgba(0,245,155,0.22)"/>
-          <path d="M98 195 L90 332 L114 332 L126 230 L134 230 L146 332 L170 332 L162 195 Z" fill="url(#suit)"/>
-          <path d="M74 108 Q130 92 186 108 L198 205 L176 210 L168 136 L164 205 L96 205 L92 136 L84 210 L62 205 Z" fill="url(#suit)" stroke="#00f59b" stroke-width="1.5"/>
-          <rect x="118" y="80" width="24" height="24" rx="10" fill="url(#skin)"/>
-          <path d="M94 46 C94 16, 166 16, 166 46 C166 74, 146 92, 130 92 C114 92, 94 74, 94 46 Z" fill="url(#skin)"/>
-          <ellipse cx="114" cy="52" rx="11" ry="6" transform="rotate(18 114 52)" fill="#050811"/>
-          <ellipse cx="146" cy="52" rx="11" ry="6" transform="rotate(-18 146 52)" fill="#050811"/>
-        </svg>`);
-    }
-    if (type === "robe") {
-      return "data:image/svg+xml;utf8," + encodeURIComponent(`
-        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 260 360">
-          <defs>
-            <linearGradient id="robeGrad" x1="0" y1="0" x2="1" y2="1">
-              <stop offset="0%" stop-color="#f472b6"/><stop offset="55%" stop-color="#db2777"/><stop offset="100%" stop-color="#831843"/>
-            </linearGradient>
-            <radialGradient id="hskin" cx="45%" cy="30%" r="70%">
-              <stop offset="0%" stop-color="#fed7aa"/><stop offset="100%" stop-color="#c28558"/>
-            </radialGradient>
-          </defs>
-          <ellipse cx="130" cy="342" rx="72" ry="12" fill="rgba(244,114,182,0.24)"/>
-          <path d="M72 106 Q130 90 188 106 L206 326 L54 326 Z" fill="url(#robeGrad)" stroke="#fbcfe8" stroke-width="1.5"/>
-          <path d="M106 102 L130 165 L154 102" fill="none" stroke="#fce7f3" stroke-width="3"/>
-          <rect x="172" y="196" width="34" height="40" rx="8" fill="#111827" stroke="#ffd166" stroke-width="2"/>
-          <path d="M136 105 L188 196" stroke="#ffd166" stroke-width="3"/>
-          <rect x="119" y="78" width="22" height="24" rx="9" fill="url(#hskin)"/>
-          <ellipse cx="130" cy="50" rx="28" ry="34" fill="url(#hskin)"/>
-          <path d="M100 44 C100 14, 160 14, 160 44 C154 28, 106 28, 100 44 Z" fill="#1f2937"/>
-        </svg>`);
-    }
-    return "data:image/svg+xml;utf8," + encodeURIComponent(`
-      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 260 360">
-        <defs>
-          <radialGradient id="mannequin" cx="42%" cy="28%" r="72%">
-            <stop offset="0%" stop-color="#e2e8f0"/><stop offset="60%" stop-color="#94a3b8"/><stop offset="100%" stop-color="#334155"/>
-          </radialGradient>
-          <linearGradient id="shorts" x1="0" y1="0" x2="1" y2="1">
-            <stop offset="0%" stop-color="#1e293b"/><stop offset="100%" stop-color="#0f172a"/>
-          </linearGradient>
-        </defs>
-        <ellipse cx="130" cy="342" rx="68" ry="12" fill="rgba(0,210,255,0.22)"/>
-        <path d="M98 196 L92 334 L115 334 L126 232 L134 232 L145 334 L168 334 L162 196 Z" fill="url(#mannequin)"/>
-        <path d="M95 190 L165 190 L170 242 L134 242 L130 225 L126 242 L90 242 Z" fill="url(#shorts)"/>
-        <path d="M72 106 Q130 90 188 106 L202 212 L180 216 L168 134 L164 196 L96 196 L92 134 L80 216 L58 212 Z" fill="url(#mannequin)"/>
-        <rect x="119" y="78" width="22" height="24" rx="9" fill="url(#mannequin)"/>
-        <ellipse cx="130" cy="48" rx="27" ry="34" fill="url(#mannequin)"/>
-      </svg>`);
-  }
+let uploadedArtCanvas = null;
+let uploadedCharImg = null;
+let rawArtImage = null;
+let animPhase = 0;
 
-  function initSwatches() {
-    const row = document.getElementById("swatchRow");
-    COLORWAYS.forEach((c, idx) => {
-      const btn = document.createElement("button");
-      btn.className = "swatch" + (idx === 0 ? " active" : "");
-      btn.style.background = c.hex;
-      btn.title = c.name;
-      btn.onclick = () => {
-        document.querySelectorAll(".swatch").forEach(s => s.classList.remove("active"));
+function saveState() {
+  try {
+    localStorage.setItem("liusal_full_studio_v2", JSON.stringify(state));
+    document.getElementById("saveIndicator").textContent =
+      "Saved • " + new Date().toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" });
+  } catch (e) {}
+  refreshCadAndNft();
+}
+
+function loadState() {
+  try {
+    const saved = localStorage.getItem("liusal_full_studio_v2");
+    if (saved) state = Object.assign(state, JSON.parse(saved));
+  } catch (e) {}
+}
+
+function initUI() {
+  loadState();
+
+  const swatchRow = document.getElementById("vaultSwatches");
+  VAULT_COLORS.forEach(c => {
+    const b = document.createElement("button");
+    b.className = "swatch";
+    b.style.background = c.hex;
+    b.title = c.name;
+    b.onclick = () => {
+      state.color1 = c.hex;
+      document.getElementById("color1Picker").value = c.hex;
+      saveState();
+    };
+    swatchRow.appendChild(b);
+  });
+
+  document.querySelectorAll(".tier-card").forEach(card => {
+    card.classList.toggle("active", card.dataset.tier === state.tier);
+    card.onclick = () => {
+      document.querySelectorAll(".tier-card").forEach(c => c.classList.remove("active"));
+      card.classList.add("active");
+      state.tier = card.dataset.tier;
+      state.tierPrice = Number(card.dataset.price);
+      updateCostBreakdown();
+      saveState();
+    };
+  });
+
+  document.querySelectorAll(".tab-btn").forEach(btn => {
+    btn.onclick = () => {
+      document.querySelectorAll(".tab-btn").forEach(b => b.classList.remove("active"));
+      btn.classList.add("active");
+      document.querySelectorAll(".stage-panel").forEach(p => p.style.display = "none");
+      document.getElementById("panel-" + btn.dataset.tab).style.display = "block";
+      refreshCadAndNft();
+    };
+  });
+
+  bindPillGroup("charPills", "char", val => {
+    state.character = val;
+    if (val === "photo") document.getElementById("charPhotoInput").click();
+  });
+  bindPillGroup("garmentPills", "garment", val => { state.garment = val; });
+  bindPillGroup("fabricPills", "fabric", val => { state.fabric = val; });
+  bindPillGroup("gradeModePills", "grade", val => { state.gradeMode = val; });
+  bindPillGroup("sizePills", "size", val => { state.size = val; });
+  bindPillGroup("sculptPills", "sculpt", val => { state.sculpt = val; });
+
+  document.getElementById("color1Picker").value = state.color1;
+  document.getElementById("color2Picker").value = state.color2;
+  document.getElementById("color1Picker").oninput = e => { state.color1 = e.target.value; saveState(); };
+  document.getElementById("color2Picker").oninput = e => { state.color2 = e.target.value; saveState(); };
+
+  document.getElementById("rotateSlider").value = state.rotation;
+  document.getElementById("rotateSlider").oninput = e => { state.rotation = Number(e.target.value); saveState(); };
+
+  document.getElementById("bgThreshold").value = state.bgThreshold;
+  document.getElementById("bgThreshold").oninput = e => {
+    state.bgThreshold = Number(e.target.value);
+    if (rawArtImage) processCutout(rawArtImage);
+    saveState();
+  };
+
+  bindInput("designPrompt", "prompt");
+  bindInput("gsmInput", "gsm");
+  bindInput("printSpecInput", "printSpec");
+  bindInput("nftNameInput", "nftName");
+  bindInput("creatorWalletInput", "creatorWallet");
+  bindInput("trait1Input", "trait1");
+  bindInput("trait2Input", "trait2");
+
+  document.getElementById("payWithToken").checked = state.payWithToken;
+  document.getElementById("payWithToken").onchange = e => {
+    state.payWithToken = e.target.checked;
+    updateCostBreakdown();
+    saveState();
+  };
+
+  document.querySelectorAll("#addonPills .pill").forEach(btn => {
+    if (state.addons.some(a => a.id === btn.dataset.addon)) btn.classList.add("active");
+    btn.onclick = () => {
+      const id = btn.dataset.addon;
+      const cost = Number(btn.dataset.cost);
+      const label = btn.textContent.replace("+ ", "");
+      const idx = state.addons.findIndex(a => a.id === id);
+      if (idx >= 0) {
+        state.addons.splice(idx, 1);
+        btn.classList.remove("active");
+      } else {
+        state.addons.push({ id, cost, label });
         btn.classList.add("active");
-        selectedColor = c;
-        document.getElementById("selectedColorName").textContent = c.name;
-        document.getElementById("garmentOverlay").style.filter = c.filter;
-      };
-      row.appendChild(btn);
-    });
-  }
-
-  function selectBaseModel(type, el) {
-    document.querySelectorAll("#modelPills .pill").forEach(p => p.classList.remove("active"));
-    if (el) el.classList.add("active");
-    currentBaseDataUrl = buildMannequinSvg(type);
-    document.getElementById("baseCharacterVisual").src = currentBaseDataUrl;
-    resetTo3DControls();
-  }
-
-  function handleUserPhotoUpload(e) {
-    const file = e.target.files && e.target.files[0];
-    if (!file) return;
-    const reader = new FileReader();
-    reader.onload = () => {
-      currentBaseDataUrl = reader.result;
-      document.getElementById("baseCharacterVisual").src = currentBaseDataUrl;
-      resetTo3DControls();
-      setStatus("Custom model photo loaded! Now upload a garment or enter a styling prompt.");
+      }
+      updateCostBreakdown();
+      saveState();
     };
-    reader.readAsDataURL(file);
-  }
+  });
 
-  function handleGarmentUpload(e) {
-    const file = e.target.files && e.target.files[0];
-    if (!file) return;
-    const reader = new FileReader();
-    reader.onload = () => {
-      currentGarmentDataUrl = reader.result;
-      const overlay = document.getElementById("garmentOverlay");
-      overlay.src = currentGarmentDataUrl;
-      overlay.style.display = "block";
-      resetTo3DControls();
-      setStatus("Garment loaded onto 3D torso! Adjust sliders or tap Generate Realistic AI Outfit Swap.");
+  document.getElementById("artUploadInput").onchange = handleArtUpload;
+  document.getElementById("charPhotoInput").onchange = handleCharPhotoUpload;
+
+  syncUnlockedUI();
+  updateCostBreakdown();
+  refreshCadAndNft();
+  requestAnimationFrame(renderLoop);
+}
+
+function bindInput(elId, key) {
+  const el = document.getElementById(elId);
+  el.value = state[key] || "";
+  el.oninput = e => { state[key] = e.target.value; saveState(); };
+}
+
+function bindPillGroup(containerId, dataAttr, cb) {
+  const box = document.getElementById(containerId);
+  box.querySelectorAll(".pill").forEach(btn => {
+    btn.onclick = () => {
+      box.querySelectorAll(".pill").forEach(p => p.classList.remove("active"));
+      btn.classList.add("active");
+      cb(btn.dataset[dataAttr]);
+      saveState();
     };
-    reader.readAsDataURL(file);
+  });
+}
+
+function setSubMode(m) {
+  state.subMode = m;
+  document.getElementById("modeSpaceBtn").classList.toggle("active", m === "space");
+  document.getElementById("modeGenBtn").classList.toggle("active", m === "generator");
+  saveState();
+}
+
+function toggleFlow() {
+  state.flowOn = !state.flowOn;
+  document.getElementById("flowToggleBtn").textContent = "Drape Physics: " + (state.flowOn ? "ON" : "OFF");
+  saveState();
+}
+
+function handleArtUpload(e) {
+  const file = e.target.files[0];
+  if (!file) return;
+  const img = new Image();
+  img.onload = () => { rawArtImage = img; processCutout(img); };
+  img.src = URL.createObjectURL(file);
+}
+
+function processCutout(img) {
+  const c = document.createElement("canvas");
+  const scale = Math.min(260 / img.width, 260 / img.height, 1);
+  c.width = Math.round(img.width * scale);
+  c.height = Math.round(img.height * scale);
+  const ctx = c.getContext("2d");
+  ctx.drawImage(img, 0, 0, c.width, c.height);
+  const imgData = ctx.getImageData(0, 0, c.width, c.height);
+  const d = imgData.data;
+  const bgR = d[0], bgG = d[1], bgB = d[2], thresh = state.bgThreshold;
+  for (let i = 0; i < d.length; i += 4) {
+    const dist = Math.hypot(d[i] - bgR, d[i + 1] - bgG, d[i + 2] - bgB);
+    if (dist < thresh) d[i + 3] = 0;
+    else if (dist < thresh + 18) d[i + 3] = Math.round(((dist - thresh) / 18) * 255);
   }
+  ctx.putImageData(imgData, 0, 0);
+  uploadedArtCanvas = c;
+}
 
-  function update3DTransform() {
-    const angle = parseInt(document.getElementById("angleSlider").value, 10);
-    const wrap = parseInt(document.getElementById("wrapSlider").value, 10);
-    const yPos = parseInt(document.getElementById("ySlider").value, 10);
-    const curve = parseInt(document.getElementById("curveSlider").value, 10);
+function clearUploadedArt() {
+  uploadedArtCanvas = null;
+  rawArtImage = null;
+  document.getElementById("artUploadInput").value = "";
+}
 
-    document.getElementById("angleVal").textContent = angle + "°";
-    document.getElementById("rotReadout").textContent = "Angle: " + angle + "°";
-    document.getElementById("wrapVal").textContent = wrap + "%";
-    document.getElementById("yVal").textContent = yPos + "px";
-    document.getElementById("curveVal").textContent = curve + "°";
+function handleCharPhotoUpload(e) {
+  const file = e.target.files[0];
+  if (!file) return;
+  const img = new Image();
+  img.onload = () => { uploadedCharImg = img; };
+  img.src = URL.createObjectURL(file);
+}
 
-    const scaleX = Math.max(0.25, Math.abs(Math.cos((angle * Math.PI) / 180)));
-    document.getElementById("turntable").style.transform = `perspective(700px) rotateY(${angle * 0.45}deg)`;
-    const overlay = document.getElementById("garmentOverlay");
-    overlay.style.width = (wrap * 1.9) + "px";
-    overlay.style.top = yPos + "px";
-    overlay.style.transform = `translateX(-50%) scaleX(${scaleX}) perspective(400px) rotateX(${curve * 0.35}deg)`;
+function refreshCadAndNft() {
+  const spec = SIZE_SPECS[state.size] || SIZE_SPECS.M;
+  document.getElementById("techPackMeta").innerHTML =
+    `<strong>Piece:</strong> ${state.garment.toUpperCase()} | <strong>Fabric:</strong> ${state.fabric.toUpperCase()} | ` +
+    `<strong>Size ${state.size}:</strong> Chest ${spec.chest} • Length ${spec.length} • Sleeve ${spec.sleeve}<br>` +
+    `<strong>Construction:</strong> ${state.gsm}`;
+
+  const svg = document.getElementById("cadSvg");
+  svg.innerHTML = `
+    <rect x="4" y="4" width="672" height="332" rx="12" fill="#0b101b" stroke="#38bdf8" stroke-width="2"/>
+    <g stroke="#38bdf8" stroke-width="2" fill="${state.color1}55">
+      <path d="M90,65 L145,45 L185,45 L240,65 L225,285 L105,285 Z"/>
+      <text x="165" y="165" fill="#f8fafc" font-size="13" text-anchor="middle">FRONT PANEL (${state.size})</text>
+      <text x="165" y="185" fill="#94a3b8" font-size="11" text-anchor="middle">Chest: ${spec.chest}</text>
+
+      <path d="M280,65 L335,52 L375,52 L430,65 L415,285 L295,285 Z"/>
+      <text x="355" y="165" fill="#f8fafc" font-size="13" text-anchor="middle">BACK PANEL (${state.size})</text>
+      <text x="355" y="185" fill="#94a3b8" font-size="11" text-anchor="middle">Length: ${spec.length}</text>
+
+      <path d="M475,70 L565,70 L550,265 L490,265 Z"/>
+      <text x="520" y="165" fill="#f8fafc" font-size="13" text-anchor="middle">SLEEVE x2</text>
+      <text x="520" y="185" fill="#94a3b8" font-size="11" text-anchor="middle">${spec.sleeve}</text>
+    </g>
+    <text x="20" y="320" fill="#22c55e" font-size="12">SEAM ALLOWANCE: 0.5 INCH • GRAINLINE VERTICAL • $LIUSAL CAD ENGINE</text>
+  `;
+
+  const metadata = {
+    name: state.nftName,
+    symbol: "LIUSAL",
+    description: state.prompt || `Custom ${state.fabric} ${state.garment} engineered in $LiuSal World Studio.`,
+    seller_fee_basis_points: state.tier === "creator" ? 1500 : 0,
+    edition_cap: state.tier === "creator" ? 111 : 1,
+    properties: {
+      category: "wearable_3d",
+      creators: state.creatorWallet ? [{ address: state.creatorWallet, share: 100 }] : []
+    },
+    attributes: [
+      { trait_type: "Garment", value: state.garment },
+      { trait_type: "Fabric", value: state.fabric },
+      { trait_type: "Color Grade", value: `${state.gradeMode} (${state.color1})` },
+      { trait_type: "Size Spec", value: state.size },
+      { trait_type: "Edition Tag", value: state.trait1 },
+      { trait_type: "Special Detail", value: state.trait2 }
+    ]
+  };
+  document.getElementById("nftJsonPreview").textContent = JSON.stringify(metadata, null, 2);
+}
+
+function updateCostBreakdown() {
+  const box = document.getElementById("costBreakdown");
+  let subtotal = state.tierPrice;
+  let rows = `<div class="summary-row"><span>Selected Tier (${state.tier.toUpperCase()})</span><span>$${state.tierPrice.toFixed(2)}</span></div>`;
+  state.addons.forEach(a => {
+    subtotal += a.cost;
+    rows += `<div class="summary-row"><span>${a.label}</span><span>$${a.cost.toFixed(2)}</span></div>`;
+  });
+  let credit = 0;
+  if (state.tier === "soulbound" && state.addons.some(a => a.id === "sample")) {
+    credit = 5;
+    rows += `<div class="summary-row" style="color:var(--accent2);"><span>Soulbound Fit Holder Sample Credit</span><span>-$5.00</span></div>`;
   }
-
-  // Drag-to-rotate 360 stage
-  (function initDragRotate() {
-    const stage = document.getElementById("stageBox");
-    let dragging = false, startX = 0, startAngle = 0;
-    stage.addEventListener("pointerdown", (e) => {
-      dragging = true; startX = e.clientX;
-      startAngle = parseInt(document.getElementById("angleSlider").value, 10);
-    });
-    window.addEventListener("pointermove", (e) => {
-      if (!dragging) return;
-      const delta = e.clientX - startX;
-      const next = Math.max(-180, Math.min(180, Math.round(startAngle + delta * 0.9)));
-      document.getElementById("angleSlider").value = next;
-      update3DTransform();
-    });
-    window.addEventListener("pointerup", () => { dragging = false; });
-  })();
-
-  function appendPromptTag(tag) {
-    const box = document.getElementById("designerPrompt");
-    box.value = box.value ? box.value.trim() + ", " + tag : tag;
+  const afterCredit = Math.max(0, subtotal - credit);
+  const discount = state.payWithToken ? afterCredit * 0.25 : 0;
+  if (discount > 0) {
+    rows += `<div class="summary-row" style="color:var(--accent);"><span>$LiuSal Token Payment Discount (25% OFF)</span><span>-$${discount.toFixed(2)}</span></div>`;
   }
-
-  function resetTo3DControls() {
-    document.getElementById("aiResultImg").style.display = "none";
-    document.getElementById("turntable").style.display = "flex";
-    document.getElementById("stageModeLabel").textContent = "3D INTERACTIVE TURNTABLE";
+  const finalTotal = Math.max(0, afterCredit - discount);
+  rows += `<div class="summary-row total"><span>Total Due</span><span>$${finalTotal.toFixed(2)}</span></div>`;
+  if (state.tier === "creator") {
+    rows += `<div style="font-size:13px;color:var(--gold);margin-top:6px;">Creator Perk Active: <strong>15% Royalty</strong> routes directly to your wallet on every secondary resale.</div>`;
   }
+  box.innerHTML = rows;
+}
 
-  function setStatus(html) {
-    document.getElementById("studioStatus").innerHTML = html;
+function confirmPayment() {
+  state.paid = true;
+  syncUnlockedUI();
+  saveState();
+}
+
+function syncUnlockedUI() {
+  document.querySelectorAll(".paid-lock").forEach(btn => {
+    btn.disabled = !state.paid;
+  });
+  const revBtn = document.getElementById("revisionBtn");
+  const revStatus = document.getElementById("revisionStatus");
+  if (state.paid) {
+    revBtn.style.display = "block";
+    const freeLeft = Math.max(0, 5 - state.revisionsUsed);
+    revStatus.textContent = freeLeft > 0
+      ? `Paid Build Active: ${freeLeft} of 5 free revisions remaining on this build (across items, fabrics, or colors).`
+      : `All 5 free revisions used. Additional revisions on this build are $5.00 each.`;
+  } else {
+    revBtn.style.display = "none";
+    revStatus.textContent = "Free Preview Mode: All clean downloads (PNG, SVG CAD, Print Tech Pack, STL, GLB, JSON) & 5 revisions unlock after payment.";
   }
+}
 
-  async function toJpegDataUrl(srcUrl) {
-    return new Promise((resolve) => {
-      const img = new Image();
-      img.crossOrigin = "anonymous";
-      img.onload = () => {
-        const canvas = document.createElement("canvas");
-        canvas.width = img.naturalWidth || 512;
-        canvas.height = img.naturalHeight || 720;
-        const ctx = canvas.getContext("2d");
-        ctx.fillStyle = "#0b0f1a";
-        ctx.fillRect(0, 0, canvas.width, canvas.height);
-        ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
-        resolve(canvas.toDataURL("image/jpeg", 0.92));
-      };
-      img.onerror = () => resolve(srcUrl);
-      img.src = srcUrl;
-    });
+function useRevision() {
+  state.revisionsUsed += 1;
+  if (state.revisionsUsed > 5) {
+    alert("Additional Revision Fee: $5.00 applied for revision #" + state.revisionsUsed + ". Edit your items or files and re-download.");
+  } else {
+    alert("Free Revision #" + state.revisionsUsed + " of 5 unlocked! Update any garment piece, fabric, or pattern and re-export.");
   }
+  syncUnlockedUI();
+  saveState();
+}
 
-  async function runAiClothingSwap(isRefinement) {
-    try {
-      const promptText = document.getElementById("designerPrompt").value.trim();
-      if (!isRefinement && !currentGarmentDataUrl && !promptText) {
-        setStatus("⚠️ Upload a garment image OR type a styling prompt first.");
-        return;
+function triggerDownload(filename, blob) {
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(blob);
+  a.download = filename;
+  a.click();
+}
+
+function downloadCleanPNG() {
+  if (!state.paid) return;
+  document.getElementById("stageCanvas").toBlob(b => triggerDownload(`LiuSal-${state.garment}-${state.fabric}.png`, b));
+}
+
+function downloadCadSVG() {
+  if (!state.paid) return;
+  const svgData = document.getElementById("cadSvg").outerHTML;
+  triggerDownload(`LiuSal-Pattern-${state.garment}-${state.size}.svg`, new Blob([svgData], { type: "image/svg+xml" }));
+}
+
+function downloadSTL() {
+  if (!state.paid) return;
+  const stl = [
+    `solid LiuSal_${state.sculpt}`,
+    "  facet normal 0 0 1",
+    "    outer loop",
+    "      vertex 0 0 0",
+    "      vertex 50 0 0",
+    "      vertex 25 50 0",
+    "    endloop",
+    "  endfacet",
+    "  facet normal 0 1 0",
+    "    outer loop",
+    "      vertex 0 0 0",
+    "      vertex 25 25 80",
+    "      vertex 50 0 0",
+    "    endloop",
+    "  endfacet",
+    "  facet normal -1 0 0",
+    "    outer loop",
+    "      vertex 0 0 0",
+    "      vertex 25 50 0",
+    "      vertex 25 25 80",
+    "    endloop",
+    "  endfacet",
+    "  facet normal 1 0 0",
+    "    outer loop",
+    "      vertex 50 0 0",
+    "      vertex 25 25 80",
+    "      vertex 25 50 0",
+    "    endloop",
+    "  endfacet",
+    `endsolid LiuSal_${state.sculpt}`
+  ].join("
+");
+  triggerDownload(`LiuSal-${state.sculpt}.stl`, new Blob([stl], { type: "model/stl" }));
+}
+
+function downloadGLB() {
+  if (!state.paid) return;
+  const gltf = JSON.stringify({
+    asset: { version: "2.0", generator: "$LiuSal World 3D Studio" },
+    extras: { garment: state.garment, fabric: state.fabric, color: state.color1 }
+  });
+  const padLen = (4 - (gltf.length % 4)) % 4;
+  const jsonBytes = new TextEncoder().encode(gltf + " ".repeat(padLen));
+  const totalLen = 12 + 8 + jsonBytes.length;
+  const buf = new ArrayBuffer(totalLen);
+  const view = new DataView(buf);
+  view.setUint32(0, 0x46546C67, true);
+  view.setUint32(4, 2, true);
+  view.setUint32(8, totalLen, true);
+  view.setUint32(12, jsonBytes.length, true);
+  view.setUint32(16, 0x4E4F534A, true);
+  new Uint8Array(buf, 20).set(jsonBytes);
+  triggerDownload(`LiuSal-${state.garment}-3D.glb`, new Blob([buf], { type: "model/gltf-binary" }));
+}
+
+function downloadNFTJson() {
+  if (!state.paid) return;
+  const txt = document.getElementById("nftJsonPreview").textContent;
+  triggerDownload(`LiuSal-NFT-Metadata.json`, new Blob([txt], { type: "application/json" }));
+}
+
+function buildGarmentFill(ctx, x, y, w, h) {
+  if (state.gradeMode === "solid") return state.color1;
+  const grad = state.gradeMode === "mixed"
+    ? ctx.createLinearGradient(x, y, x + w, y)
+    : ctx.createLinearGradient(x, y, x, y + h);
+  if (state.gradeMode === "mixed") {
+    grad.addColorStop(0, state.color1);
+    grad.addColorStop(0.5, state.color1);
+    grad.addColorStop(0.501, state.color2);
+    grad.addColorStop(1, state.color2);
+  } else {
+    grad.addColorStop(0, state.color1);
+    grad.addColorStop(1, state.color2);
+  }
+  return grad;
+}
+
+function applyFabricOverlay(ctx, x, y, w, h) {
+  ctx.save();
+  if (state.fabric === "leather") {
+    const sheen = ctx.createLinearGradient(x, y, x + w, y + h);
+    sheen.addColorStop(0, "rgba(255,255,255,0.28)");
+    sheen.addColorStop(0.45, "rgba(255,255,255,0.03)");
+    sheen.addColorStop(1, "rgba(0,0,0,0.35)");
+    ctx.fillStyle = sheen;
+    ctx.fillRect(x, y, w, h);
+  } else if (state.fabric === "silk") {
+    const wave = Math.sin(animPhase * 0.06) * 20;
+    const silk = ctx.createLinearGradient(x + wave, y, x + w - wave, y + h);
+    silk.addColorStop(0, "rgba(255,255,255,0.05)");
+    silk.addColorStop(0.5, "rgba(255,255,255,0.34)");
+    silk.addColorStop(1, "rgba(255,255,255,0.06)");
+    ctx.fillStyle = silk;
+    ctx.fillRect(x, y, w, h);
+  } else if (state.fabric === "denim" || state.fabric === "ripstop") {
+    ctx.strokeStyle = "rgba(255,255,255,0.08)";
+    ctx.lineWidth = 1;
+    const step = state.fabric === "ripstop" ? 10 : 6;
+    for (let gx = x; gx < x + w; gx += step) {
+      ctx.beginPath(); ctx.moveTo(gx, y); ctx.lineTo(gx, y + h); ctx.stroke();
+    }
+    if (state.fabric === "ripstop") {
+      for (let gy = y; gy < y + h; gy += step) {
+        ctx.beginPath(); ctx.moveTo(x, gy); ctx.lineTo(x + w, gy); ctx.stroke();
       }
-      if (isRefinement && !currentAiResultDataUrl) {
-        setStatus("⚠️ Generate an AI Outfit Swap first before refining it.");
-        return;
+    }
+  } else if (state.fabric === "mesh") {
+    ctx.fillStyle = "rgba(0,0,0,0.28)";
+    for (let gx = x + 4; gx < x + w; gx += 8) {
+      for (let gy = y + 4; gy < y + h; gy += 8) {
+        ctx.beginPath(); ctx.arc(gx, gy, 2, 0, Math.PI * 2); ctx.fill();
       }
-
-      setStatus("⏳ <strong>Gemini AI Studio</strong> is draping fabric, 3D folds & lighting...");
-      const baseImg = isRefinement
-        ? currentAiResultDataUrl
-        : await toJpegDataUrl(currentBaseDataUrl);
-      const garmentImg = (!isRefinement && currentGarmentDataUrl)
-        ? await toJpegDataUrl(currentGarmentDataUrl)
-        : "";
-
-      const res = await fetch(WORKER_BASE + "/ai-tryon", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({
-          characterImage: baseImg,
-          garmentImage: garmentImg,
-          colorway: selectedColor.name,
-          designerPrompt: promptText,
-          isRefinement: isRefinement
-        })
-      });
-
-      const data = await res.json();
-      if (!res.ok || !data.resultImage) {
-        throw new Error(data.error || "AI render failed");
-      }
-
-      currentAiResultDataUrl = data.resultImage;
-      const aiImg = document.getElementById("aiResultImg");
-      aiImg.src = currentAiResultDataUrl;
-      aiImg.style.display = "block";
-      document.getElementById("turntable").style.display = "none";
-      document.getElementById("stageModeLabel").textContent = "✨ GEMINI AI PHOTOREALISTIC FIT";
-      setStatus("✅ <strong>AI Outfit Swap Complete!</strong> Refine with a prompt, download PNG, or mint below.");
-    } catch (err) {
-      setStatus("❌ AI Error: " + err.message);
     }
   }
+  ctx.restore();
+}
 
-  function downloadCurrentRender() {
-    const href = currentAiResultDataUrl || currentBaseDataUrl;
-    if (!href) return;
-    const a = document.createElement("a");
-    a.href = href;
-    a.download = "liusal-fitcheck-render.png";
-    a.click();
+function renderLoop() {
+  animPhase += 1;
+  const canvas = document.getElementById("stageCanvas");
+  const ctx = canvas.getContext("2d");
+  const W = canvas.width, H = canvas.height;
+  ctx.clearRect(0, 0, W, H);
+
+  ctx.save();
+  ctx.strokeStyle = "rgba(56,189,248,0.28)";
+  ctx.lineWidth = 2;
+  ctx.beginPath();
+  ctx.ellipse(W / 2, H - 44, 175, 30, 0, 0, Math.PI * 2);
+  ctx.stroke();
+  ctx.restore();
+
+  const rad = (state.rotation * Math.PI) / 180;
+  const widthScale = 0.72 + 0.28 * Math.abs(Math.cos(rad));
+  const sway = state.flowOn ? Math.sin(animPhase * 0.05) * (state.fabric === "silk" ? 8 : 3.5) : 0;
+
+  ctx.save();
+  ctx.translate(W / 2, 0);
+
+  if (state.character === "photo" && uploadedCharImg) {
+    ctx.save();
+    ctx.beginPath();
+    ctx.arc(0, 88, 44, 0, Math.PI * 2);
+    ctx.clip();
+    ctx.drawImage(uploadedCharImg, -44, 44, 88, 88);
+    ctx.restore();
+  } else if (state.character === "alien") {
+    ctx.fillStyle = "#4ade80";
+    ctx.beginPath();
+    ctx.ellipse(0, 86, 34 * widthScale, 44, 0, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.fillStyle = "#090d16";
+    ctx.beginPath();
+    ctx.ellipse(-13 * widthScale, 84, 8 * widthScale, 14, -0.25, 0, Math.PI * 2);
+    ctx.ellipse(13 * widthScale, 84, 8 * widthScale, 14, 0.25, 0, Math.PI * 2);
+    ctx.fill();
+  } else {
+    ctx.fillStyle = state.character === "robe" ? "#f472b6" : "#d9a077";
+    ctx.beginPath();
+    ctx.arc(0, 86, 36 * widthScale, 0, Math.PI * 2);
+    ctx.fill();
   }
 
-  // Tab 2: Pattern, CAD & Sample Production
-  function switchStudioTab(tab) {
-    document.getElementById("tabBtnTryon").classList.toggle("active", tab === "tryon");
-    document.getElementById("tabBtnCad").classList.toggle("active", tab === "cad");
-    document.getElementById("tabPanelTryon").classList.toggle("active", tab === "tryon");
-    document.getElementById("tabPanelCad").classList.toggle("active", tab === "cad");
+  ctx.fillStyle = state.garment === "pants" ? buildGarmentFill(ctx, -60, 282, 120, 165) : "#1e293b";
+  ctx.beginPath();
+  ctx.roundRect(-56 * widthScale, 282, 46 * widthScale, 160, 12);
+  ctx.roundRect(10 * widthScale, 282, 46 * widthScale, 160, 12);
+  ctx.fill();
+
+  const torsoW = 164 * widthScale, torsoH = 160, tx = -torsoW / 2, ty = 132;
+  ctx.save();
+  ctx.fillStyle = buildGarmentFill(ctx, tx, ty, torsoW, torsoH);
+  ctx.beginPath();
+  ctx.moveTo(tx + 14, ty);
+  ctx.lineTo(tx + torsoW - 14, ty);
+  ctx.quadraticCurveTo(tx + torsoW + 28 + sway, ty + 72, tx + torsoW + 18 + sway, ty + torsoH);
+  ctx.lineTo(tx - 18 + sway, ty + torsoH);
+  ctx.quadraticCurveTo(tx - 28 + sway, ty + 72, tx + 14, ty);
+  ctx.closePath();
+  ctx.fill();
+  ctx.clip();
+
+  applyFabricOverlay(ctx, tx - 30, ty, torsoW + 60, torsoH);
+
+  if (uploadedArtCanvas) {
+    const aw = torsoW * 0.68;
+    const ah = (uploadedArtCanvas.height / uploadedArtCanvas.width) * aw;
+    ctx.drawImage(uploadedArtCanvas, -aw / 2 + sway * 0.5, ty + 26, aw, ah);
+  }
+  ctx.restore();
+
+  if (state.character === "robe") {
+    ctx.fillStyle = "#ec4899";
+    ctx.beginPath();
+    ctx.roundRect(torsoW / 2 + 6, 220, 34, 42, 8);
+    ctx.fill();
   }
 
-  function selectCadPreset(type, price) {
-    document.getElementById("cadPackageTier").value = String(price);
-    recalcCadQuote();
-    document.getElementById("cadContactInput").focus();
+  ctx.restore();
+
+  ctx.fillStyle = "rgba(15,23,42,0.82)";
+  ctx.fillRect(14, 14, 305, 32);
+  ctx.fillStyle = "#e2e8f0";
+  ctx.font = "bold 13px sans-serif";
+  ctx.fillText(`${state.garment.toUpperCase()} • ${state.fabric.toUpperCase()} • ${state.rotation}°`, 24, 34);
+
+  if (!state.paid) {
+    ctx.save();
+    ctx.translate(W / 2, H / 2);
+    ctx.rotate(-0.35);
+    ctx.fillStyle = "rgba(255,255,255,0.16)";
+    ctx.font = "bold 28px sans-serif";
+    ctx.textAlign = "center";
+    ctx.fillText("$LIUSAL PREVIEW • UNLOCK TO DOWNLOAD", 0, 0);
+    ctx.restore();
   }
 
-  function recalcCadQuote() {
-    const tierEl = document.getElementById("cadPackageTier");
-    const base = parseFloat(tierEl.value || "240");
-    const extras = Math.max(0, parseInt(document.getElementById("cadExtraQty").value || "0", 10));
-    const extraTotal = extras * 95;
-    const grand = base + extraTotal;
+  requestAnimationFrame(renderLoop);
+}
 
-    document.getElementById("qPackageLabel").textContent = tierEl.options[tierEl.selectedIndex].text.split(" (")[0];
-    document.getElementById("qBaseCost").textContent = "$" + base.toFixed(2);
-    document.getElementById("qExtraCost").textContent = "$" + extraTotal.toFixed(2);
-    document.getElementById("qTotalCost").textContent = "$" + grand.toFixed(2);
-  }
-
-  async function sendCadQuoteToTelegram() {
-    const contact = document.getElementById("cadContactInput").value.trim();
-    const garment = document.getElementById("cadGarmentType").value;
-    const pkg = document.getElementById("qPackageLabel").textContent;
-    const total = document.getElementById("qTotalCost").textContent;
-    const notes = document.getElementById("cadNotesInput").value.trim();
-
-    if (!contact) {
-      alert("Enter your Telegram @username or email so our pattern maker can send your CAD files & tracking.");
-      return;
-    }
-
-    try {
-      await fetch(WORKER_BASE + "/mint-rewards", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({
-          action: "cad_sample_order",
-          wallet: connectedPubkey || "Not connected",
-          contact: contact,
-          garment: garment,
-          packageName: pkg,
-          totalUsd: total,
-          notes: notes
-        })
-      });
-      alert("✅ Your CAD / Sample production spec (" + total + ") was sent to the $LiuSal Production Desk! Check Telegram for confirmation.");
-    } catch (e) {
-      alert("Could not send automatically—message @LiuSalAlphaBot directly with your spec.");
-    }
-  }
-
-  function submitCadOrderOnChain() {
-    const total = document.getElementById("qTotalCost").textContent;
-    alert("Send " + total + " in SOL or $LiuSal to Verified Treasury Vault:
-" + TREASURY_WALLET + "
-
-Then tap 'Send Quote Spec to @LiuSalAlphaBot' with your transaction signature so we start your CAD/Sample immediately!");
-  }
-
-  async function connectFitWallet() {
-    const provider = window.phantom?.solana || window.solflare || window.solana;
-    if (!provider) {
-      alert("Open FitCheck inside Phantom or Solflare browser to connect your wallet.");
-      return;
-    }
-    const resp = await provider.connect();
-    connectedPubkey = (resp?.publicKey || provider.publicKey).toString();
-    document.getElementById("connectWalletBtn").textContent = connectedPubkey.slice(0, 4) + "..." + connectedPubkey.slice(-4);
-  }
-
-  function mintFitTier(tier, usd) {
-    if (!connectedPubkey) {
-      connectFitWallet();
-      return;
-    }
-    alert("Ready to mint " + (tier === "soulbound" ? "Personal Soulbound Fit ($5 $LiuSal)" : "Creator 111-Cap Drop ($25 $LiuSal)") + " for wallet " + connectedPubkey.slice(0, 6) + "...!
-
-Make sure you've generated or selected your fit on the stage first.");
-  }
-
-  // Initialize
-  initSwatches();
-  selectBaseModel("human");
-  recalcCadQuote();
+initUI();
 </script>
 </body>
 </html>
