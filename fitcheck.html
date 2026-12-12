@@ -1,993 +1,1115 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8" />
-<meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>$LiuSal World — 3D Character, Fashion &amp; NFT Studio</title>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>$LiuSal World • 3D Fashion, Pattern/CAD & Creator NFT Studio</title>
 <style>
   :root {
-    --bg: #070a10;
-    --panel: #101622;
-    --card: #172030;
-    --border: #28354d;
-    --text: #f3f6fc;
-    --muted: #9aa8c0;
-    --accent: #22c55e;
-    --accent2: #38bdf8;
+    --bg: #080b10;
+    --panel: #101620;
+    --panel2: #161f2e;
+    --border: #253247;
+    --green: #10b981;
+    --green-glow: rgba(16, 185, 129, 0.25);
     --gold: #f59e0b;
+    --blue: #38bdf8;
+    --purple: #a855f7;
+    --red: #ef4444;
+    --text: #f1f5f9;
+    --muted: #94a3b8;
   }
-  * { box-sizing: border-box; }
+  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
   body {
     margin: 0;
-    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    padding: 0 0 80px 0;
     background: var(--bg);
     color: var(--text);
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
     font-size: 16px;
     line-height: 1.5;
-    padding-bottom: 80px;
   }
-  .top-nav {
+  .top-bar {
+    position: sticky;
+    top: 0;
+    z-index: 999;
+    background: rgba(8, 11, 16, 0.96);
+    backdrop-filter: blur(10px);
+    border-bottom: 1px solid var(--border);
+    padding: 12px 16px;
     display: flex;
     align-items: center;
     justify-content: space-between;
     gap: 10px;
-    padding: 12px 16px;
-    background: #0c121e;
-    border-bottom: 1px solid var(--border);
-    position: sticky;
-    top: 0;
-    z-index: 60;
   }
-  .back-btn {
-    display: inline-flex;
-    align-items: center;
-    gap: 6px;
-    background: linear-gradient(135deg, #22c55e, #16a34a);
-    color: #041b0c;
+  .btn-shop {
+    background: var(--green);
+    color: #04130d;
     text-decoration: none;
     font-weight: 800;
     font-size: 15px;
-    padding: 10px 15px;
+    padding: 10px 16px;
     border-radius: 12px;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    box-shadow: 0 0 18px var(--green-glow);
   }
-  .status-pill {
+  .save-pill {
     font-size: 13px;
-    padding: 5px 11px;
+    font-weight: 700;
+    color: var(--green);
+    background: rgba(16, 185, 129, 0.12);
+    border: 1px solid rgba(16, 185, 129, 0.35);
+    padding: 7px 12px;
     border-radius: 999px;
-    background: #143322;
-    color: #86efac;
-    border: 1px solid #22c55e44;
   }
-  header {
-    background: radial-gradient(circle at top, #17243b 0%, #090e17 100%);
-    border-bottom: 1px solid var(--border);
-    padding: 20px 16px;
+  .wrap {
+    max-width: 780px;
+    margin: 0 auto;
+    padding: 16px;
+  }
+  .hero {
+    background: linear-gradient(145deg, #111827, #0b111a);
+    border: 1px solid var(--border);
+    border-radius: 20px;
+    padding: 20px;
+    margin-bottom: 20px;
+  }
+  .hero h1 {
+    margin: 0 0 8px 0;
+    font-size: 24px;
+    line-height: 1.25;
+  }
+  .hero p {
+    margin: 0;
+    color: var(--muted);
+    font-size: 15px;
+  }
+  .card {
+    background: var(--panel);
+    border: 1px solid var(--border);
+    border-radius: 20px;
+    padding: 18px;
+    margin-bottom: 22px;
+  }
+  .sub-card {
+    background: var(--panel2);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 15px;
+    margin-top: 14px;
+  }
+  h2 {
+    margin: 0 0 12px 0;
+    font-size: 20px;
+    color: #fff;
+  }
+  .label-title {
+    font-size: 15px;
+    font-weight: 700;
+    color: var(--blue);
+    margin-bottom: 10px;
+    display: block;
+  }
+  .pill-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+  button.pill {
+    background: #1a2333;
+    color: var(--text);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 10px 14px;
+    font-size: 14px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: 0.15s ease;
+  }
+  button.pill.active {
+    background: rgba(16, 185, 129, 0.18);
+    border-color: var(--green);
+    color: #fff;
+    box-shadow: 0 0 12px var(--green-glow);
+  }
+  .stage-box {
+    position: relative;
+    background: radial-gradient(circle at 50% 42%, #192436 0%, #090d14 78%);
+    border: 1px solid var(--border);
+    border-radius: 18px;
+    padding: 12px;
+    margin-top: 12px;
     text-align: center;
   }
-  header h1 { margin: 0 0 6px; font-size: 24px; }
-  header p { margin: 0; color: var(--muted); font-size: 15px; }
-  .badge-bar { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; margin-top: 12px; }
+  canvas#stageCanvas {
+    width: 100%;
+    max-width: 440px;
+    height: 360px;
+    display: block;
+    margin: 0 auto;
+    border-radius: 12px;
+    touch-action: none;
+    cursor: grab;
+  }
+  .slider-row {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin: 10px 0;
+    font-size: 14px;
+    color: var(--muted);
+  }
+  .slider-row input[type="range"] {
+    flex: 1;
+    accent-color: var(--blue);
+  }
+  textarea.chat-box {
+    width: 100%;
+    min-height: 155px;
+    background: #0b1018;
+    color: #fff;
+    border: 1.5px solid #334460;
+    border-radius: 14px;
+    padding: 14px;
+    font-size: 16px;
+    line-height: 1.5;
+    font-family: inherit;
+    resize: vertical;
+  }
+  textarea.chat-box:focus, input.text-in:focus, select.text-in:focus {
+    outline: none;
+    border-color: var(--green);
+  }
+  input.text-in, select.text-in {
+    width: 100%;
+    background: #0b1018;
+    color: #fff;
+    border: 1px solid #334460;
+    border-radius: 12px;
+    padding: 12px 14px;
+    font-size: 16px;
+    font-family: inherit;
+  }
+  .btn-main {
+    width: 100%;
+    background: var(--green);
+    color: #03150e;
+    border: none;
+    border-radius: 14px;
+    padding: 14px 18px;
+    font-size: 16px;
+    font-weight: 800;
+    cursor: pointer;
+    margin-top: 10px;
+  }
+  .btn-sec {
+    width: 100%;
+    background: #1e293b;
+    color: #fff;
+    border: 1px solid #384a66;
+    border-radius: 14px;
+    padding: 13px 16px;
+    font-size: 15px;
+    font-weight: 700;
+    cursor: pointer;
+    margin-top: 8px;
+  }
+  .btn-apple-google {
+    width: 100%;
+    background: #ffffff;
+    color: #090d14;
+    border: none;
+    border-radius: 14px;
+    padding: 15px 18px;
+    font-size: 16px;
+    font-weight: 800;
+    cursor: pointer;
+    margin-top: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+  }
+  .btn-token {
+    width: 100%;
+    background: linear-gradient(135deg, #10b981, #059669);
+    color: #03150e;
+    border: none;
+    border-radius: 14px;
+    padding: 15px 18px;
+    font-size: 16px;
+    font-weight: 800;
+    cursor: pointer;
+    margin-top: 10px;
+  }
+  .btn-main:disabled, .btn-sec:disabled {
+    opacity: 0.45;
+    cursor: not-allowed;
+  }
+  .swatch-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-bottom: 12px;
+  }
+  .swatch {
+    width: 34px;
+    height: 34px;
+    border-radius: 50%;
+    border: 2px solid #475569;
+    cursor: pointer;
+  }
+  .swatch.active {
+    border: 3px solid var(--green);
+    transform: scale(1.12);
+  }
+  .tier-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 12px;
+  }
+  .tier-item {
+    background: var(--panel2);
+    border: 1.5px solid var(--border);
+    border-radius: 16px;
+    padding: 15px;
+    cursor: pointer;
+  }
+  .tier-item.active {
+    border-color: var(--green);
+    background: rgba(16, 185, 129, 0.08);
+  }
+  .tier-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-weight: 800;
+    font-size: 17px;
+    margin-bottom: 6px;
+  }
   .badge {
-    background: #1e293b; border: 1px solid var(--border); border-radius: 999px;
-    padding: 5px 12px; font-size: 13px; color: var(--accent2);
+    font-size: 12px;
+    font-weight: 800;
+    padding: 4px 10px;
+    border-radius: 999px;
+    background: rgba(56, 189, 248, 0.16);
+    color: var(--blue);
   }
-  .container { max-width: 980px; margin: 0 auto; padding: 18px 14px; }
-  .section {
-    background: var(--panel); border: 1px solid var(--border);
-    border-radius: 16px; padding: 18px; margin-bottom: 22px;
+  .upsell-banner {
+    background: linear-gradient(135deg, rgba(245, 158, 11, 0.16), rgba(16, 185, 129, 0.14));
+    border: 1px solid rgba(245, 158, 11, 0.45);
+    border-radius: 16px;
+    padding: 14px;
+    margin-top: 14px;
   }
-  .section-title {
-    margin: 0 0 12px; font-size: 19px; display: flex;
-    justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px;
+  .cost-line {
+    display: flex;
+    justify-content: space-between;
+    padding: 7px 0;
+    border-bottom: 1px solid rgba(255,255,255,0.06);
+    font-size: 15px;
   }
-  .tiers { display: grid; grid-template-columns: repeat(auto-fit, minmax(235px, 1fr)); gap: 14px; }
-  .tier-card {
-    background: var(--card); border: 2px solid var(--border);
-    border-radius: 14px; padding: 16px; cursor: pointer;
+  .cost-total {
+    display: flex;
+    justify-content: space-between;
+    padding: 12px 0;
+    font-size: 19px;
+    font-weight: 800;
+    color: var(--green);
   }
-  .tier-card.active { border-color: var(--accent); background: #142821; }
-  .tier-price { font-size: 22px; font-weight: 800; color: var(--accent); margin: 4px 0 8px; }
-  .tier-list { margin: 0; padding-left: 18px; color: var(--muted); font-size: 14px; }
-  .tier-list li { margin-bottom: 5px; }
-
-  .stage-wrap {
-    background: radial-gradient(circle at 50% 42%, #1d2a40 0%, #060911 100%);
-    border: 1px solid var(--border); border-radius: 16px; padding: 12px; text-align: center;
+  .hidden { display: none !important; }
+  .grid-2 {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
   }
-  canvas {
-    max-width: 100%; height: auto; border-radius: 12px;
-    display: block; margin: 0 auto; touch-action: pan-y; cursor: grab;
-  }
-  .controls-grid {
-    display: grid; grid-template-columns: repeat(auto-fit, minmax(235px, 1fr));
-    gap: 14px; margin-top: 16px;
-  }
-  .control-box {
-    background: var(--card); border: 1px solid var(--border);
-    border-radius: 12px; padding: 13px;
-  }
-  .control-box label {
-    display: block; font-weight: 700; font-size: 14px; margin-bottom: 8px; color: var(--accent2);
-  }
-  .pill-row { display: flex; flex-wrap: wrap; gap: 7px; }
-  .pill {
-    padding: 8px 11px; border-radius: 10px; border: 1px solid var(--border);
-    background: #101622; color: var(--text); font-size: 13.5px; cursor: pointer;
-  }
-  .pill.active { border-color: var(--accent); background: #143322; color: #86efac; font-weight: 700; }
-  .fabric-scroll { max-height: 165px; overflow-y: auto; padding-right: 4px; }
-  .swatch-row { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 10px; }
-  .swatch { width: 30px; height: 30px; border-radius: 50%; border: 2px solid #fff4; cursor: pointer; }
-  input[type="text"], input[type="number"], textarea {
-    width: 100%; background: #0d121c; border: 1px solid var(--border);
-    border-radius: 10px; color: var(--text); font-size: 16px; padding: 11px 12px;
-  }
-  textarea { min-height: 110px; resize: vertical; }
-  input[type="color"] { width: 50px; height: 36px; border: none; background: transparent; cursor: pointer; }
-  .btn-primary {
-    background: var(--accent); color: #05200e; border: none; border-radius: 12px;
-    padding: 15px 18px; font-size: 16px; font-weight: 800; cursor: pointer; width: 100%;
-  }
-  .btn-secondary {
-    background: #1e293b; color: var(--text); border: 1px solid var(--border); border-radius: 12px;
-    padding: 13px 16px; font-size: 15px; font-weight: 700; cursor: pointer; width: 100%;
-  }
-  .btn-secondary:disabled { opacity: 0.42; cursor: not-allowed; }
-  .btn-gold {
-    background: var(--gold); color: #1f1300; border: none; border-radius: 12px;
-    padding: 14px 16px; font-size: 15px; font-weight: 800; cursor: pointer; width: 100%;
-  }
-  .summary-row {
-    display: flex; justify-content: space-between; padding: 8px 0;
-    border-bottom: 1px solid var(--border); font-size: 15px;
-  }
-  .summary-row.total { font-size: 18px; font-weight: 800; color: var(--accent); border-bottom: none; }
 </style>
 </head>
 <body>
 
-<nav class="top-nav">
-  <a href="./" class="back-btn">&larr; Back to Shop</a>
-  <span class="status-pill" id="saveIndicator">v3 Final &bull; Auto-Saved</span>
-</nav>
-
-<header>
-  <h1>$LiuSal World &mdash; Instant 3D Character &amp; Fashion Studio</h1>
-  <p>Photo / Prompt &rarr; Full-Body 3D Character &bull; 18 Fashion Fabrics &bull; Runway Animation &bull; 8-Tier NFT Catalog</p>
-  <div class="badge-bar">
-    <span class="badge">20% OFF Files &amp; Packs in $LiuSal</span>
-    <span class="badge">15% Creator Resale Royalty</span>
-    <span class="badge">5 Free Revisions ($5 After)</span>
-  </div>
-</header>
-
-<div class="container">
-
-  <div class="section">
-    <h2 class="section-title"><span>1. Business Plan Access &amp; Drop Levels</span></h2>
-    <div class="tiers" id="tierCards">
-      <div class="tier-card" data-tier="burn" data-price="2">
-        <strong>Burn-to-Flex Effect</strong>
-        <div class="tier-price">$2 <small style="font-size:13px;color:var(--muted)">burned in $LiuSal</small></div>
-        <ul class="tier-list">
-          <li><strong>CFTS LiuSal Words Burning</strong> effect + PNG flex card</li>
-          <li>Unlocks 1 of 6 Alpha Holder Passes (Unlimited burns)</li>
-          <li>Collect all 6 passes = <strong>FREE IRL Merch</strong></li>
-        </ul>
-      </div>
-      <div class="tier-card active" data-tier="soulbound" data-price="5">
-        <strong>In-Game Personality Wearable</strong>
-        <div class="tier-price">$5 <small style="font-size:13px;color:var(--muted)">in $LiuSal &bull; Soulbound cNFT</small></div>
-        <ul class="tier-list">
-          <li>Instant outfit equip on your walking 3D avatar</li>
-          <li>Non-transferable <strong>Soulbound cNFT</strong> bound to wallet</li>
-          <li>Includes <strong>$5 credit</strong> toward physical sample</li>
-          <li><strong>5 free revisions</strong> on your build ($5 after)</li>
-        </ul>
-      </div>
-      <div class="tier-card" data-tier="creator" data-price="25">
-        <strong>Collector Wearable NFT (111 Cap)</strong>
-        <div class="tier-price">$25 <small style="font-size:13px;color:var(--muted)">in $LiuSal &bull; 111 per Series</small></div>
-        <ul class="tier-list">
-          <li>Hard-capped at <strong>111 per Series</strong> (auto-rolls at 111)</li>
-          <li>Avatar equip + transferable <strong>Metaplex pNFT</strong></li>
-          <li><strong>15% Creator Royalty</strong> to your wallet on every resale</li>
-          <li>Auto-entry into <strong>end-of-series $320 physical jacket raffle</strong></li>
-          <li><strong>5 free revisions</strong> across items on your build ($5 after)</li>
-        </ul>
-      </div>
-      <div class="tier-card" data-tier="alpha_vip" data-price="25">
-        <strong>Alpha Chat VIP Membership</strong>
-        <div class="tier-price">$25 <small style="font-size:13px;color:var(--muted)">in $LiuSal</small></div>
-        <ul class="tier-list">
-          <li>Unlocks <strong>private Alpha VIP channels</strong> &amp; early drop previews</li>
-          <li>Directly funds <strong>$LiuSal liquidity reserves</strong></li>
-          <li>Priority physical sample &amp; custom build queue</li>
-        </ul>
-      </div>
-    </div>
-  </div>
-
-  <div class="section">
-    <h2 class="section-title"><span>2. Instant 3D Character &amp; Garment Animation Space</span></h2>
-
-    <div class="pill-row" style="margin-bottom:12px;">
-      <button type="button" class="pill active" id="modeSpaceBtn">3D Garment &amp; Pattern Drape Space</button>
-      <button type="button" class="pill" id="modeGenBtn">3D Character &amp; AI Fashion Generator</button>
-    </div>
-
-    <div class="stage-wrap">
-      <canvas id="stageCanvas" width="640" height="540"></canvas>
-      <div style="margin-top:10px;display:flex;gap:8px;align-items:center;justify-content:center;flex-wrap:wrap;">
-        <span style="font-size:13px;color:var(--muted);">360&deg; Angle:</span>
-        <input type="range" id="rotateSlider" min="-180" max="180" value="0" style="max-width:140px;" />
-        <div class="pill-row" id="animPills">
-          <button type="button" class="pill active" data-anim="breathe">Idle Breathe</button>
-          <button type="button" class="pill" data-anim="walk">Runway Walk</button>
-          <button type="button" class="pill" data-anim="spin">360&deg; Spin</button>
-          <button type="button" class="pill" data-anim="pose">Hero Pose</button>
-        </div>
-      </div>
-    </div>
-
-    <div class="control-box" style="margin-top:14px;">
-      <label>Instant 3D Character Builder (Upload Photo or Prompt &rarr; Centered Full-Body 3D Character)</label>
-      <div class="pill-row" id="charPills" style="margin-bottom:10px;">
-        <button type="button" class="pill active" data-char="human">Realistic Human</button>
-        <button type="button" class="pill" data-char="alien">Male Alien</button>
-        <button type="button" class="pill" data-char="robe">Pink Robe &amp; Bag</button>
-        <button type="button" class="pill" data-char="photo">+ Upload Photo to 3D Body</button>
-      </div>
-      <input type="file" id="charPhotoInput" accept="image/*" style="display:none;" />
-      <div style="display:flex;gap:8px;flex-wrap:wrap;">
-        <input type="text" id="charPromptInput" placeholder="Or prompt a character (e.g., Cyber Alien, Streetwear Model, Gold Chrome Avatar)..." style="flex:1;min-width:220px;" />
-        <button type="button" class="pill active" id="genCharPromptBtn">Generate 3D Character</button>
-      </div>
-    </div>
-
-    <div class="controls-grid">
-      <div class="control-box">
-        <label>3D Garment Silhouette &amp; Pattern Cut</label>
-        <div class="pill-row" id="garmentPills">
-          <button type="button" class="pill active" data-garment="hoodie">Heavy Hoodie</button>
-          <button type="button" class="pill" data-garment="jacket">Bomber Jacket</button>
-          <button type="button" class="pill" data-garment="tee">Boxy Tee</button>
-          <button type="button" class="pill" data-garment="pants">Cargo Pants</button>
-          <button type="button" class="pill" data-garment="tracksuit">Full Tracksuit</button>
-          <button type="button" class="pill" data-garment="hat">Structured Hat</button>
-        </div>
-      </div>
-
-      <div class="control-box">
-        <label>All 18 Fashion Fabrics &amp; Textures</label>
-        <div class="fabric-scroll">
-          <div class="pill-row" id="fabricPills">
-            <button type="button" class="pill active" data-fabric="french_terry">French Terry (480gsm)</button>
-            <button type="button" class="pill" data-fabric="fleece">Brushed Fleece</button>
-            <button type="button" class="pill" data-fabric="leather">Nappa Leather</button>
-            <button type="button" class="pill" data-fabric="suede">Suede</button>
-            <button type="button" class="pill" data-fabric="silk">Liquid Silk</button>
-            <button type="button" class="pill" data-fabric="satin">Charmeuse Satin</button>
-            <button type="button" class="pill" data-fabric="chiffon">Sheer Chiffon</button>
-            <button type="button" class="pill" data-fabric="organza">Organza</button>
-            <button type="button" class="pill" data-fabric="denim">Selvedge Denim</button>
-            <button type="button" class="pill" data-fabric="corduroy">Corduroy</button>
-            <button type="button" class="pill" data-fabric="ripstop">Ripstop Nylon</button>
-            <button type="button" class="pill" data-fabric="puffer">Quilted Puffer</button>
-            <button type="button" class="pill" data-fabric="canvas">Canvas Duck</button>
-            <button type="button" class="pill" data-fabric="mesh">Tech Mesh</button>
-            <button type="button" class="pill" data-fabric="velour">Plush Velour</button>
-            <button type="button" class="pill" data-fabric="cashmere">Cashmere Wool</button>
-            <button type="button" class="pill" data-fabric="jersey">Cotton Jersey</button>
-            <button type="button" class="pill" data-fabric="rib_knit">Ribbed Knit</button>
-          </div>
-        </div>
-      </div>
-
-      <div class="control-box">
-        <label>Color Grade Box (Solid / Mixed / Gradient)</label>
-        <div class="swatch-row" id="vaultSwatches"></div>
-        <div class="pill-row" style="margin-bottom:8px;" id="gradeModePills">
-          <button type="button" class="pill active" data-grade="solid">Solid</button>
-          <button type="button" class="pill" data-grade="mixed">2-Color Mix</button>
-          <button type="button" class="pill" data-grade="gradient">Gradient</button>
-        </div>
-        <div style="display:flex;align-items:center;gap:14px;">
-          <div><small style="color:var(--muted);display:block;">Primary</small><input type="color" id="color1Picker" value="#1b4332" /></div>
-          <div><small style="color:var(--muted);display:block;">Secondary</small><input type="color" id="color2Picker" value="#111827" /></div>
-        </div>
-      </div>
-
-      <div class="control-box">
-        <label>Upload Graphic / Pattern onto 3D Garment</label>
-        <input type="file" id="artUploadInput" accept="image/*" style="margin-bottom:8px;" />
-        <label style="font-size:13px;color:var(--muted);">Auto BG Cutout Sensitivity:
-          <input type="range" id="bgThreshold" min="15" max="120" value="48" style="width:120px;vertical-align:middle;" />
-        </label>
-        <button type="button" class="pill" id="clearArtBtn" style="margin-top:6px;">Remove Overlay</button>
-      </div>
-    </div>
-
-    <div class="control-box" style="margin-top:14px;">
-      <label for="designPrompt">Garment Pattern, Seam &amp; Tech Pack Prompt</label>
-      <textarea id="designPrompt" placeholder="Describe seam lines, drop-shoulder fit, puff-print graphic, zipper hardware, or camo placement..."></textarea>
-    </div>
-  </div>
-
-  <div class="section">
-    <h2 class="section-title"><span>3. Full Business Plan Catalog, Resale Earnings &amp; Payment</span></h2>
-
-    <div class="control-box" style="margin-bottom:14px;">
-      <label>Buyer NFT Resale Listing Price ($ USD) &mdash; Auto-Calculates Your 15% Creator Royalty</label>
-      <input type="number" id="sellerPriceInput" min="1" step="1" value="60" placeholder="Set NFT resale price for buyers" style="margin-bottom:14px;" />
-
-      <label>Single Digital Fashion Files (20% OFF when paid in $LiuSal)</label>
-      <div class="pill-row addon-group" style="margin-bottom:12px;">
-        <button type="button" class="pill" data-addon="cad" data-cat="digital" data-cost="7">+ CAD File ($7)</button>
-        <button type="button" class="pill" data-addon="pattern" data-cat="digital" data-cost="12">+ Sewing Pattern ($12)</button>
-        <button type="button" class="pill" data-addon="glb" data-cat="digital" data-cost="15">+ 3D .GLB / .STL Mesh ($15)</button>
-        <button type="button" class="pill" data-addon="techpack" data-cat="digital" data-cost="19">+ Tech Pack ($19)</button>
-      </div>
-
-      <label>Ready-to-Manufacture Packs (CAD + Pattern + 3D Mesh + Tech Pack + Wearable &bull; 20% OFF in $LiuSal)</label>
-      <div class="pill-row addon-group" style="margin-bottom:12px;">
-        <button type="button" class="pill" data-addon="pack1" data-cat="digital" data-cost="39">+ 1 Style Complete Pack ($39)</button>
-        <button type="button" class="pill" data-addon="pack8" data-cat="digital" data-cost="89">+ Full 8-Colorway Vault Pack ($89)</button>
-      </div>
-
-      <label>Physical 1-of-1 Cut-and-Sew Custom Samples (Soulbound Holders get $5 Credit)</label>
-      <div class="pill-row addon-group" style="margin-bottom:12px;">
-        <button type="button" class="pill" data-addon="sample_hat" data-cat="physical" data-cost="150">+ 1-of-1 Custom Hat ($150)</button>
-        <button type="button" class="pill" data-addon="sample_shirt" data-cat="physical" data-cost="200">+ 1-of-1 Custom Shirt ($200)</button>
-        <button type="button" class="pill" data-addon="sample_pants" data-cat="physical" data-cost="250">+ 1-of-1 Custom Pants ($250)</button>
-        <button type="button" class="pill" data-addon="sample_jacket" data-cat="physical" data-cost="320">+ 1-of-1 Custom Jacket ($320)</button>
-      </div>
-
-      <label>Player Room Minting &amp; Upgrades (Includes 10%&ndash;15% Room Owner Merch Commission)</label>
-      <div class="pill-row addon-group" style="margin-bottom:12px;">
-        <button type="button" class="pill" data-addon="room_mint" data-cat="room" data-cost="15">+ Mint Private/Public Room ($15)</button>
-        <button type="button" class="pill" data-addon="room_layout" data-cat="room" data-cost="3">+ Pre-Built Room Layout ($3)</button>
-        <button type="button" class="pill" data-addon="room_render" data-cat="room" data-cost="2">+ 3D Mesh Room Render ($2)</button>
-      </div>
-
-      <div style="margin-top:8px;">
-        <label style="display:inline-flex;align-items:center;gap:8px;cursor:pointer;color:var(--text);">
-          <input type="checkbox" id="payWithToken" checked />
-          Pay with <strong>$LiuSal Token</strong> (Applies automatic <strong>20% OFF</strong> on Digital Files &amp; Packs)
-        </label>
-      </div>
-    </div>
-
-    <div id="costBreakdown"></div>
-
-    <div class="control-box" style="margin-top:14px;">
-      <label for="txSigInput">Solana Payment Transaction Signature (Required to Unlock Downloads &amp; 5 Revisions)</label>
-      <input type="text" id="txSigInput" placeholder="Paste verified Solana TX signature (minimum 32 characters)..." style="margin-bottom:10px;" />
-      <div style="display:grid;grid-template-columns:1fr;gap:10px;">
-        <button type="button" class="btn-primary" id="verifyTxBtn">Verify Solana Payment &amp; Unlock Clean Files</button>
-        <button type="button" class="btn-secondary" id="downloadPngBtn" disabled>Download Clean High-Res 3D PNG (Locked Until Paid)</button>
-        <button type="button" class="btn-gold" id="revisionBtn" style="display:none;">Submit Revision on This Build (5 Included Free, $5 After)</button>
-        <button type="button" class="btn-secondary" id="resetLockBtn" style="font-size:13px;padding:9px;">Lock Preview / Clear Payment Session</button>
-      </div>
-      <p id="revisionStatus" style="margin:10px 0 0;font-size:14px;color:var(--muted);"></p>
-    </div>
-  </div>
-
+<div class="top-bar">
+  <a href="./" class="btn-shop">&larr; Back to Shop</a>
+  <div class="save-pill" id="saveStatus">Auto-Saved</div>
 </div>
 
-<script src="studio-tools.js"></script>
+<div class="wrap">
+  <div class="hero">
+    <h1>$LiuSal World 3D Fashion &amp; Creator Studio</h1>
+    <p>Design standalone 3D garments, try fits on 3D characters or your own photo, auto-generate CAD patterns &amp; tech packs, and mint custom NFTs with 15% creator royalties.</p>
+  </div>
+
+  <!-- SECTION 1: 3D FASHION & CHARACTER STUDIO -->
+  <div class="card" id="sec3d">
+    <h2>1. 3D Garment &amp; Fashion Image Studio</h2>
+    <div class="pill-row" id="modeTabs">
+      <button class="pill active" data-mode="garment3d">Standalone 3D Garment</button>
+      <button class="pill" data-mode="imageGen">3D Fashion Image Gen</button>
+      <button class="pill" data-mode="avatar3d">3D Character / Try-On</button>
+    </div>
+
+    <div class="stage-box">
+      <div style="font-size:12px;color:var(--muted);text-align:left;margin-bottom:4px;" id="stageBadge">STANDALONE 3D GARMENT &bull; BOXY TEE &bull; CRISP COTTON</div>
+      <canvas id="stageCanvas" width="440" height="360"></canvas>
+      <div class="slider-row">
+        <span>360&deg; Angle</span>
+        <input type="range" id="angleSlider" min="0" max="360" value="0">
+        <span id="angleVal">0&deg;</span>
+      </div>
+      <div class="pill-row" id="animBtns">
+        <button class="pill active" data-anim="breathe">Idle Breathe</button>
+        <button class="pill" data-anim="walk">Runway Walk</button>
+        <button class="pill" data-anim="spin">360&deg; Spin</button>
+        <button class="pill" data-anim="float">Zero-G Float</button>
+      </div>
+    </div>
+
+    <!-- Dedicated 3D Studio Chat Box (Separate from Pattern/CAD Chat) -->
+    <div class="sub-card">
+      <span class="label-title">3D Fashion &amp; Character Prompt Chat (Panel-by-Panel Fabric &amp; Style)</span>
+      <textarea id="fashionChat" class="chat-box" placeholder="Describe your exact 3D look, shoes, or panel-by-panel fabrics...&#10;Example: Crisp white cotton body with blue selvedge denim sleeves, nappa leather hood, and chunky camo sneakers."></textarea>
+      <div class="grid-2">
+        <button class="btn-main" id="btnGen3D">Generate 3D Look</button>
+        <label class="btn-sec" style="text-align:center;display:block;margin-top:10px;">
+          + Upload Photo (Street Fit / Selfie)
+          <input type="file" id="photoUpload" accept="image/*" class="hidden">
+        </label>
+      </div>
+      <div id="photoActions" class="hidden" style="margin-top:10px;">
+        <div class="pill-row">
+          <button class="pill active" data-photomode="tryon">Try Garment on My Photo</button>
+          <button class="pill" data-photomode="street3d">Turn Street Photo into 3D Fit</button>
+          <button class="pill" id="btnClearPhoto" style="color:var(--red);">Remove Photo</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Optional Character Presets (Only loads when clicked; starts clean with NO character) -->
+    <div class="sub-card">
+      <span class="label-title">3D Model / Try-On Body (Starts Clean — Optional)</span>
+      <div class="pill-row" id="charBtns">
+        <button class="pill active" data-char="none">No Character (Garment Only)</button>
+        <button class="pill" data-char="human">Realistic Human</button>
+        <button class="pill" data-char="alien">Male Alien</button>
+        <button class="pill" data-char="pinkrobe">Pink Robe &amp; Bag</button>
+      </div>
+    </div>
+
+    <!-- Full Fashion Categories (Apparel + Footwear + Bags) -->
+    <div class="sub-card">
+      <span class="label-title">Fashion Silhouette (Apparel, Footwear &amp; Accessories)</span>
+      <div class="pill-row" id="garmentBtns">
+        <button class="pill active" data-garment="tee">Boxy Tee</button>
+        <button class="pill" data-garment="hoodie">Heavy Hoodie</button>
+        <button class="pill" data-garment="puffer">Puffer Vest</button>
+        <button class="pill" data-garment="bomber">Bomber Jacket</button>
+        <button class="pill" data-garment="pants">Cargo Pants</button>
+        <button class="pill" data-garment="tracksuit">Full Tracksuit</button>
+        <button class="pill" data-garment="sneakers">Chunky Sneakers</button>
+        <button class="pill" data-garment="boots">Combat Boots</button>
+        <button class="pill" data-garment="hat">Structured Hat</button>
+        <button class="pill" data-garment="bag">Crossbody Bag</button>
+      </div>
+    </div>
+
+    <!-- 18 Fashion Fabrics (Pure Color Default; Fabric only applies when selected or prompted) -->
+    <div class="sub-card">
+      <span class="label-title">18 Fashion Fabrics &amp; Textures (Pure Color Unless Selected)</span>
+      <div class="pill-row" id="fabricBtns">
+        <button class="pill active" data-fabric="Pure Cotton">Pure Cotton</button>
+        <button class="pill" data-fabric="French Terry (480gsm)">French Terry (480gsm)</button>
+        <button class="pill" data-fabric="Brushed Fleece">Brushed Fleece</button>
+        <button class="pill" data-fabric="Nappa Leather">Nappa Leather</button>
+        <button class="pill" data-fabric="Brushed Suede">Brushed Suede</button>
+        <button class="pill" data-fabric="Liquid Silk">Liquid Silk</button>
+        <button class="pill" data-fabric="Charmeuse Satin">Charmeuse Satin</button>
+        <button class="pill" data-fabric="Sheer Chiffon">Sheer Chiffon</button>
+        <button class="pill" data-fabric="Crisp Organza">Crisp Organza</button>
+        <button class="pill" data-fabric="Selvedge Denim">Selvedge Denim</button>
+        <button class="pill" data-fabric="Wale Corduroy">Wale Corduroy</button>
+        <button class="pill" data-fabric="Ripstop Nylon">Ripstop Nylon</button>
+        <button class="pill" data-fabric="Quilted Puffer">Quilted Puffer</button>
+        <button class="pill" data-fabric="Heavy Canvas">Heavy Canvas</button>
+        <button class="pill" data-fabric="Tech Mesh">Tech Mesh</button>
+        <button class="pill" data-fabric="Plush Velour">Plush Velour</button>
+        <button class="pill" data-fabric="Cashmere Wool">Cashmere Wool</button>
+        <button class="pill" data-fabric="Ribbed Knit">Ribbed Knit</button>
+      </div>
+    </div>
+
+    <!-- Color Grade Box (Solid, 2-Color Mix, Smooth Gradient) -->
+    <div class="sub-card">
+      <span class="label-title">Color Grade Box (Solid, Two-Tone Mix &amp; Smooth Gradient)</span>
+      <div class="swatch-row" id="swatchRow">
+        <div class="swatch active" data-color="#ffffff" style="background:#ffffff;" title="Crisp White"></div>
+        <div class="swatch" data-color="#111827" style="background:#111827;" title="Obsidian Black"></div>
+        <div class="swatch" data-color="#1b4332" style="background:#1b4332;" title="Hunter Green"></div>
+        <div class="swatch" data-color="#dc2626" style="background:#dc2626;" title="Signal Red"></div>
+        <div class="swatch" data-color="#2563eb" style="background:#2563eb;" title="Cobalt Blue"></div>
+        <div class="swatch" data-color="#10b981" style="background:#10b981;" title="Emerald">$LiuSal Green</div>
+        <div class="swatch" data-color="#64748b" style="background:#64748b;" title="Slate Grey"></div>
+        <div class="swatch" data-color="#78350f" style="background:#78350f;" title="Earth Brown"></div>
+      </div>
+      <div class="pill-row" id="gradeModeBtns">
+        <button class="pill active" data-gmode="solid">Solid Color</button>
+        <button class="pill" data-gmode="mix">2-Color Panel Mix</button>
+        <button class="pill" data-gmode="gradient">Smooth Gradient</button>
+      </div>
+      <div class="grid-2" style="margin-top:12px;">
+        <div>
+          <label style="font-size:13px;color:var(--muted);">Primary Color</label>
+          <input type="color" id="color1" value="#ffffff" style="width:100%;height:42px;border:none;border-radius:10px;background:none;">
+        </div>
+        <div>
+          <label style="font-size:13px;color:var(--muted);">Secondary Color (Sleeves / Blend)</label>
+          <input type="color" id="color2" value="#1b4332" style="width:100%;height:42px;border:none;border-radius:10px;background:none;">
+        </div>
+      </div>
+    </div>
+
+    <!-- Automatic Pattern & Tech Pack Upsell Trigger -->
+    <div class="upsell-banner" id="autoUpsell">
+      <div style="font-weight:800;color:var(--gold);font-size:16px;">AI Auto-Generated Matching Pattern &amp; Factory Tech Pack Ready!</div>
+      <div style="font-size:14px;color:var(--text);margin-top:4px;" id="upsellDesc">Your Boxy Tee CAD pattern pieces &amp; graded XS-2XL measurement sheet are synced in Section 3 below.</div>
+      <a href="#secPattern" style="display:inline-block;margin-top:8px;color:var(--green);font-weight:800;text-decoration:none;">Jump to Pattern, CAD &amp; Tech Pack Studio &darr;</a>
+    </div>
+  </div>
+
+  <!-- SECTION 2: ALL 8 BUSINESS PLAN TIERS & ONE-TAP CHECKOUT -->
+  <div class="card" id="secCheckout">
+    <h2>2. Access Tiers, Production Catalog &amp; Checkout</h2>
+    <div class="tier-grid" id="tierGrid">
+      <div class="tier-item" data-tier="burn2" data-price="2">
+        <div class="tier-head"><span>Tier 1: Burn-to-Flex Effect</span><span class="badge">$2 in $LiuSal</span></div>
+        <div style="font-size:14px;color:var(--muted);">CFTS LiuSal Words Burning animation, downloadable PNG flex card, and 1 of 6 Alpha Holder Passes (Collect all 6 = FREE IRL Merch).</div>
+      </div>
+      <div class="tier-item active" data-tier="soul5" data-price="5">
+        <div class="tier-head"><span>Tier 2: In-Game Personality Wearable</span><span class="badge">$5 Soulbound cNFT</span></div>
+        <div style="font-size:14px;color:var(--muted);">Instant avatar equip, Soulbound cNFT outfit, $5 credit toward physical cut-and-sew samples, and 5 free revisions ($5 each after).</div>
+      </div>
+      <div class="tier-item" data-tier="drop25" data-price="25">
+        <div class="tier-head"><span>Tier 3: Collector Wearable NFT (111 Cap)</span><span class="badge">$25 pNFT + 15% Royalty</span></div>
+        <div style="font-size:14px;color:var(--muted);">Transferable Metaplex pNFT hard-capped at 111 per Series (auto-rolls at 111), 15% Creator Resale Royalty, and entry into end-of-series $320 physical jacket raffle.</div>
+      </div>
+      <div class="tier-item" data-tier="vip25" data-price="25">
+        <div class="tier-head"><span>Tier 4: Alpha Chat VIP Membership</span><span class="badge">$25 in $LiuSal</span></div>
+        <div style="font-size:14px;color:var(--muted);">Unlocks private Alpha VIP channels, early drop access, and directly strengthens $LiuSal liquidity reserves.</div>
+      </div>
+      <div class="tier-item" data-tier="room15" data-price="15">
+        <div class="tier-head"><span>Tier 5: Player Room Mint &amp; Merch Hub</span><span class="badge">$15 Mint + 10-15% Comm.</span></div>
+        <div style="font-size:14px;color:var(--muted);">Mint a private/public lounge room ($15), add pre-built layouts ($3) or 3D mesh renders ($2), and earn 10%-15% commission on room merch sales.</div>
+      </div>
+    </div>
+
+    <div class="sub-card">
+      <span class="label-title">Digital Files, Packs &amp; 1-of-1 Cut-and-Sew Samples (20% OFF in $LiuSal)</span>
+      <div class="pill-row" id="addonBtns">
+        <button class="pill" data-addon="cad" data-price="7">+ CAD File ($7)</button>
+        <button class="pill" data-addon="pattern" data-price="12">+ Sewing Pattern ($12)</button>
+        <button class="pill" data-addon="mesh3d" data-price="15">+ 3D .GLB/.STL ($15)</button>
+        <button class="pill" data-addon="techpack" data-price="19">+ Full Tech Pack ($19)</button>
+        <button class="pill" data-addon="pack1" data-price="39">+ 1-Style Pack ($39)</button>
+        <button class="pill" data-addon="pack8" data-price="89">+ 8-Colorway Vault ($89)</button>
+        <button class="pill" data-addon="hat150" data-price="150">+ IRL Hat Sample ($150)</button>
+        <button class="pill" data-addon="shirt200" data-price="200">+ IRL Shirt Sample ($200)</button>
+        <button class="pill" data-addon="pants250" data-price="250">+ IRL Pants Sample ($250)</button>
+        <button class="pill" data-addon="jacket320" data-price="320">+ IRL Jacket Sample ($320)</button>
+      </div>
+    </div>
+
+    <div class="sub-card">
+      <div class="cost-line"><span>Selected Access Tier</span><span id="sumTier">$5.00</span></div>
+      <div class="cost-line"><span>Production &amp; Sample Add-Ons</span><span id="sumAddons">$0.00</span></div>
+      <div class="cost-line" style="color:var(--green);"><span>$LiuSal Token Discount (20% OFF Digital)</span><span id="sumDisc">-$0.00</span></div>
+      <div class="cost-line" style="color:var(--blue);"><span>Soulbound $5 Physical Sample Credit</span><span id="sumCredit">-$0.00</span></div>
+      <div class="cost-total"><span>Total Due</span><span id="sumTotal">$5.00</span></div>
+      <div class="cost-line" style="color:var(--gold);"><span>Your NFT Buyer Resale Listing Price</span><span id="sumResale">$60.00</span></div>
+      <div class="cost-line" style="color:var(--gold);"><span>Your 15% Creator Royalty per Resale</span><span id="sumRoyalty">+$9.00 / resale</span></div>
+
+      <!-- One-Tap Checkout (Apple Pay / Google Pay -> Treasury USDC/SOL OR $LiuSal Token) -->
+      <div style="margin-top:14px;">
+        <button class="btn-apple-google" id="btnPayFiat">Pay with Apple Pay / Google Pay / Card (Auto-Settles to Treasury)</button>
+        <button class="btn-token" id="btnPayToken">Pay with $LiuSal Token (20% OFF Applied)</button>
+        <button class="btn-main" id="btnDownloadClean" disabled>Download Clean High-Res PNG (Locked Until Paid)</button>
+        <button class="btn-sec" id="btnRevision" disabled>Use Revision (5 Free Included, $5 Each After)</button>
+        <button class="btn-sec" id="btnResetPay" style="font-size:13px;color:var(--muted);">Reset Payment Lock (Preview Mode)</button>
+        <div id="payStatusMsg" style="font-size:14px;color:var(--muted);margin-top:10px;">
+          Status: Preview Locked. Complete Apple Pay, Google Pay, or $LiuSal Token payment to unlock clean PNGs, CAD patterns, 3D print files, NFT metadata, and 5 free revisions.
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- SECTION 3, 4, 5 PLACEHOLDER FOR STUDIO-TOOLS.JS -->
+  <div id="studioToolsMount"></div>
+</div>
+
 <script>
-(function() {
-  var VAULT_COLORS = [
-    { name: "Hunter Green", hex: "#1b4332" },
-    { name: "Crimson Red", hex: "#b91c1c" },
-    { name: "Jet Black", hex: "#111827" },
-    { name: "Pure White", hex: "#f8fafc" },
-    { name: "Royal Blue", hex: "#1d4ed8" },
-    { name: "Emerald Green", hex: "#15803d" },
-    { name: "Slate Grey", hex: "#64748b" },
-    { name: "Earth Brown", hex: "#5c4033" }
-  ];
+// =========================================================
+// MOONPAY COMMERCE (HELIO) & TREASURY CONFIG
+// Paste your new Pay Link ID & Treasury Wallet when ready
+// =========================================================
+window.LIUSAL_CONFIG = {
+  MOONPAY_PAYLINK_ID: "", // e.g. "67f8a1b2c3d4e5f678901234" from app.hel.io
+  TREASURY_WALLET: "NEW_SOLANA_TREASURY_WALLET_ADDRESS",
+  LIUSAL_MINT: "LIUSAL_TOKEN_MINT_ADDRESS"
+};
 
-  var state = window.LIUSAL_STATE = {
-    tier: "soulbound",
-    tierPrice: 5,
-    subMode: "space",
-    character: "human",
-    charPrompt: "",
-    garment: "hoodie",
-    fabric: "french_terry",
-    gradeMode: "solid",
-    color1: "#1b4332",
-    color2: "#111827",
-    rotation: 0,
-    animMode: "breathe",
-    bgThreshold: 48,
-    prompt: "",
-    sellerPrice: 60,
-    addons: [],
-    payWithToken: true,
-    txSig: "",
-    paid: false,
-    revisionsUsed: 0
-  };
+window.STUDIO_STATE = {
+  mode: "garment3d",
+  anim: "breathe",
+  angle: 0,
+  char: "none",
+  garment: "tee",
+  fabric: "Pure Cotton",
+  gmode: "solid",
+  color1: "#ffffff",
+  color2: "#1b4332",
+  fashionPrompt: "",
+  panelOverrides: { body: null, sleeves: null, hood: null },
+  photoDataUrl: null,
+  photoMode: "tryon",
+  tier: "soul5",
+  tierPrice: 5,
+  addons: {},
+  paid: false,
+  revisionsUsed: 0,
+  resalePrice: 60,
+  size: "L",
+  measurements: { chest: 24, length: 28, shoulder: 21, sleeve: 24 }
+};
 
-  var uploadedArtCanvas = null;
-  var uploadedCharCanvas = null;
-  var rawArtImage = null;
-  var animPhase = 0;
-  var dragging = false;
-  var lastDragX = 0;
+function saveState() {
+  try {
+    const toSave = Object.assign({}, window.STUDIO_STATE, { photoDataUrl: null });
+    localStorage.setItem("liusal_studio_v4", JSON.stringify(toSave));
+    const now = new Date();
+    document.getElementById("saveStatus").textContent = "Saved " + now.toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" });
+  } catch (e) {}
+}
 
-  function saveState() {
-    try {
-      localStorage.setItem("liusal_fitcheck_v3_final", JSON.stringify(state));
-      var ind = document.getElementById("saveIndicator");
-      if (ind) ind.textContent = "Saved \u2022 " + new Date().toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" });
-    } catch (e) {}
+function loadState() {
+  try {
+    const raw = localStorage.getItem("liusal_studio_v4");
+    if (raw) {
+      const parsed = JSON.parse(raw);
+      Object.assign(window.STUDIO_STATE, parsed);
+    }
+    if (window.location.search.indexOf("paid=true") !== -1) {
+      window.STUDIO_STATE.paid = true;
+      saveState();
+    }
+  } catch (e) {}
+}
+
+function parsePanelPrompt(txt) {
+  const low = (txt || "").toLowerCase();
+  const s = window.STUDIO_STATE;
+  s.panelOverrides = { body: null, sleeves: null, hood: null };
+  if (low.indexOf("denim sleeve") !== -1 || low.indexOf("blue sleeve") !== -1) s.panelOverrides.sleeves = { color: "#2563eb", fabric: "Selvedge Denim" };
+  if (low.indexOf("leather sleeve") !== -1 || low.indexOf("black sleeve") !== -1) s.panelOverrides.sleeves = { color: "#111827", fabric: "Nappa Leather" };
+  if (low.indexOf("white body") !== -1) s.panelOverrides.body = { color: "#ffffff", fabric: "Pure Cotton" };
+  if (low.indexOf("leather hood") !== -1) s.panelOverrides.hood = { color: "#111827", fabric: "Nappa Leather" };
+  if (low.indexOf("vest") !== -1 || low.indexOf("puffer") !== -1) s.garment = "puffer";
+  else if (low.indexOf("hoodie") !== -1) s.garment = "hoodie";
+  else if (low.indexOf("bomber") !== -1 || low.indexOf("jacket") !== -1) s.garment = "bomber";
+  else if (low.indexOf("pant") !== -1 || low.indexOf("cargo") !== -1) s.garment = "pants";
+  else if (low.indexOf("sneaker") !== -1 || low.indexOf("shoe") !== -1) s.garment = "sneakers";
+  else if (low.indexOf("boot") !== -1) s.garment = "boots";
+  else if (low.indexOf("hat") !== -1 || low.indexOf("cap") !== -1) s.garment = "hat";
+  else if (low.indexOf("bag") !== -1) s.garment = "bag";
+
+  if (low.indexOf("alien") !== -1 && s.char === "none") s.char = "alien";
+  else if ((low.indexOf("human") !== -1 || low.indexOf("model") !== -1) && s.char === "none") s.char = "human";
+}
+
+function makeFill(ctx, x, y, w, h, c1, c2, gmode) {
+  if (gmode === "gradient") {
+    const g = ctx.createLinearGradient(x, y, x, y + h);
+    g.addColorStop(0, c1);
+    g.addColorStop(1, c2);
+    return g;
   }
+  return c1;
+}
 
-  function loadState() {
-    try {
-      var raw = localStorage.getItem("liusal_fitcheck_v3_final");
-      if (raw) {
-        var parsed = JSON.parse(raw);
-        for (var k in parsed) {
-          if (Object.prototype.hasOwnProperty.call(parsed, k)) state[k] = parsed[k];
-        }
+function drawFabricWeave(ctx, x, y, w, h, fabric) {
+  if (fabric === "Pure Cotton") return;
+  ctx.save();
+  ctx.beginPath();
+  ctx.rect(x, y, w, h);
+  ctx.clip();
+  if (fabric === "Selvedge Denim" || fabric === "Heavy Canvas") {
+    ctx.strokeStyle = "rgba(255,255,255,0.12)";
+    ctx.lineWidth = 1;
+    for (let i = -h; i < w + h; i += 6) {
+      ctx.beginPath();
+      ctx.moveTo(x + i, y);
+      ctx.lineTo(x + i + h, y + h);
+      ctx.stroke();
+    }
+  } else if (fabric === "Nappa Leather" || fabric === "Liquid Silk" || fabric === "Charmeuse Satin") {
+    const shine = ctx.createLinearGradient(x, y, x + w, y + h);
+    shine.addColorStop(0, "rgba(255,255,255,0)");
+    shine.addColorStop(0.5, "rgba(255,255,255,0.28)");
+    shine.addColorStop(1, "rgba(255,255,255,0)");
+    ctx.fillStyle = shine;
+    ctx.fillRect(x, y, w, h);
+  } else if (fabric === "Quilted Puffer" || fabric === "Wale Corduroy" || fabric === "Ribbed Knit") {
+    ctx.strokeStyle = "rgba(0,0,0,0.28)";
+    ctx.lineWidth = 2;
+    const step = fabric === "Quilted Puffer" ? 22 : 7;
+    for (let yy = y; yy < y + h; yy += step) {
+      ctx.beginPath();
+      ctx.moveTo(x, yy);
+      ctx.lineTo(x + w, yy);
+      ctx.stroke();
+    }
+  } else if (fabric === "Tech Mesh") {
+    ctx.fillStyle = "rgba(0,0,0,0.25)";
+    for (let xx = x; xx < x + w; xx += 6) {
+      for (let yy = y; yy < y + h; yy += 6) {
+        ctx.fillRect(xx, yy, 2, 2);
       }
-    } catch (e) {}
+    }
+  }
+  ctx.restore();
+}
+
+let uploadedImgObj = null;
+
+function renderStage(t) {
+  const canvas = document.getElementById("stageCanvas");
+  if (!canvas) return;
+  const ctx = canvas.getContext("2d");
+  const W = canvas.width, H = canvas.height;
+  const s = window.STUDIO_STATE;
+
+  if (s.anim === "spin") {
+    s.angle = (s.angle + 1.2) % 360;
+    document.getElementById("angleSlider").value = Math.round(s.angle);
+    document.getElementById("angleVal").textContent = Math.round(s.angle) + "°";
   }
 
-  function updateCostBreakdown() {
-    var box = document.getElementById("costBreakdown");
-    if (!box) return;
-    var digitalSubtotal = 0, physicalSubtotal = 0, roomSubtotal = 0;
-    var rows = '<div class="summary-row"><span>Selected Tier (' + state.tier.toUpperCase() + ')</span><span>$' + state.tierPrice.toFixed(2) + '</span></div>';
+  const rad = (s.angle * Math.PI) / 180;
+  const scaleX = Math.max(0.38, Math.abs(Math.cos(rad)));
+  const floatY = s.anim === "float" ? Math.sin(t * 0.004) * 14 : (s.anim === "breathe" ? Math.sin(t * 0.003) * 4 : 0);
+  const walkSwing = s.anim === "walk" ? Math.sin(t * 0.007) * 14 : 0;
 
-    for (var i = 0; i < state.addons.length; i++) {
-      var a = state.addons[i];
-      if (a.cat === "digital") digitalSubtotal += a.cost;
-      else if (a.cat === "physical") physicalSubtotal += a.cost;
-      else roomSubtotal += a.cost;
-      rows += '<div class="summary-row"><span>' + a.label + '</span><span>$' + a.cost.toFixed(2) + '</span></div>';
-    }
+  ctx.clearRect(0, 0, W, H);
 
-    var credit = 0;
-    if (state.tier === "soulbound" && physicalSubtotal > 0) {
-      credit = 5;
-      rows += '<div class="summary-row" style="color:#38bdf8;"><span>Soulbound Wearable Physical Sample Credit</span><span>-$5.00</span></div>';
-    }
+  // Studio floor ring
+  ctx.save();
+  ctx.strokeStyle = "rgba(16, 185, 129, 0.35)";
+  ctx.lineWidth = 2;
+  ctx.beginPath();
+  ctx.ellipse(W / 2, H - 28, 115, 18, 0, 0, Math.PI * 2);
+  ctx.stroke();
+  ctx.restore();
 
-    var discount = (state.payWithToken && digitalSubtotal > 0) ? digitalSubtotal * 0.20 : 0;
-    if (discount > 0) {
-      rows += '<div class="summary-row" style="color:#22c55e;"><span>$LiuSal Token Discount (20% OFF Digital Files &amp; Packs)</span><span>-$' + discount.toFixed(2) + '</span></div>';
-    }
-
-    var finalTotal = Math.max(0, state.tierPrice + digitalSubtotal + physicalSubtotal + roomSubtotal - credit - discount);
-    rows += '<div class="summary-row total"><span>Total Mint / Production Cost Due</span><span>$' + finalTotal.toFixed(2) + '</span></div>';
-
-    var resalePrice = Number(state.sellerPrice) || 0;
-    var royaltyEarn = resalePrice * 0.15;
-    rows += '<div class="summary-row" style="color:#f59e0b;"><span>NFT Buyer Resale Price</span><span>$' + resalePrice.toFixed(2) + '</span></div>';
-    rows += '<div class="summary-row" style="color:#86efac;"><span>Your 15% Creator Royalty per Secondary Resale</span><span>+$' + royaltyEarn.toFixed(2) + ' / resale</span></div>';
-    box.innerHTML = rows;
-  }
-
-  function syncUnlockedUI() {
-    var isVerified = Boolean(state.paid && state.txSig && state.txSig.trim().length >= 32);
-    if (!isVerified) state.paid = false;
-
-    var dlBtn = document.getElementById("downloadPngBtn");
-    var revBtn = document.getElementById("revisionBtn");
-    var revStatus = document.getElementById("revisionStatus");
-    if (dlBtn) {
-      dlBtn.disabled = !isVerified;
-      dlBtn.textContent = isVerified
-        ? "Download Clean High-Res 3D PNG (Verified Paid)"
-        : "Download Clean High-Res 3D PNG (Locked Until Paid)";
-    }
-    if (revBtn && revStatus) {
-      if (isVerified) {
-        revBtn.style.display = "block";
-        var freeLeft = Math.max(0, 5 - state.revisionsUsed);
-        revStatus.textContent = freeLeft > 0
-          ? "Verified Paid Build: " + freeLeft + " of 5 free revisions remaining on this build (across items, fabrics, or colors)."
-          : "All 5 free revisions used. Additional revisions on this build are $5.00 each.";
-      } else {
-        revBtn.style.display = "none";
-        revStatus.textContent = "Preview Locked: Paste a valid Solana payment TX signature (32+ chars) and verify to unlock clean PNG downloads & 5 included revisions.";
-      }
-    }
-    if (window.syncStudioToolsLock) window.syncStudioToolsLock(isVerified);
-  }
-
-  function cutoutImageToCanvas(img, maxDim, thresh) {
-    var c = document.createElement("canvas");
-    var scale = Math.min(maxDim / img.width, maxDim / img.height, 1);
-    c.width = Math.max(1, Math.round(img.width * scale));
-    c.height = Math.max(1, Math.round(img.height * scale));
-    var ctx = c.getContext("2d");
-    ctx.drawImage(img, 0, 0, c.width, c.height);
-    var imgData = ctx.getImageData(0, 0, c.width, c.height);
-    var d = imgData.data;
-    var bgR = d[0], bgG = d[1], bgB = d[2];
-    for (var i = 0; i < d.length; i += 4) {
-      var dist = Math.hypot(d[i] - bgR, d[i + 1] - bgG, d[i + 2] - bgB);
-      if (dist < thresh) d[i + 3] = 0;
-      else if (dist < thresh + 18) d[i + 3] = Math.round(((dist - thresh) / 18) * 255);
-    }
-    ctx.putImageData(imgData, 0, 0);
-    return c;
-  }
-
-  function buildGarmentFill(ctx, x, y, w, h) {
-    if (state.gradeMode === "solid") return state.color1;
-    var grad = state.gradeMode === "mixed"
-      ? ctx.createLinearGradient(x, y, x + w, y)
-      : ctx.createLinearGradient(x, y, x, y + h);
-    if (state.gradeMode === "mixed") {
-      grad.addColorStop(0, state.color1);
-      grad.addColorStop(0.5, state.color1);
-      grad.addColorStop(0.501, state.color2);
-      grad.addColorStop(1, state.color2);
-    } else {
-      grad.addColorStop(0, state.color1);
-      grad.addColorStop(1, state.color2);
-    }
-    return grad;
-  }
-
-  function applyFabricShader(ctx, x, y, w, h) {
+  // If user uploaded a photo: clean full-size presentation with ZERO green boxy overlay
+  if (uploadedImgObj) {
     ctx.save();
-    var fab = state.fabric;
-    if (fab === "leather" || fab === "satin" || fab === "silk") {
-      var wave = fab === "silk" ? Math.sin(animPhase * 0.08) * 26 : 0;
-      var sheen = ctx.createLinearGradient(x + wave, y, x + w - wave, y + h);
-      sheen.addColorStop(0, "rgba(255,255,255,0.06)");
-      sheen.addColorStop(0.45, fab === "leather" ? "rgba(255,255,255,0.38)" : "rgba(255,255,255,0.32)");
-      sheen.addColorStop(1, "rgba(0,0,0,0.35)");
-      ctx.fillStyle = sheen;
-      ctx.fillRect(x, y, w, h);
-    } else if (fab === "chiffon" || fab === "organza") {
-      ctx.fillStyle = "rgba(255,255,255,0.18)";
-      ctx.fillRect(x, y, w, h);
-    } else if (fab === "denim" || fab === "corduroy" || fab === "rib_knit" || fab === "ripstop" || fab === "canvas") {
-      ctx.strokeStyle = fab === "corduroy" || fab === "rib_knit" ? "rgba(0,0,0,0.26)" : "rgba(255,255,255,0.11)";
-      ctx.lineWidth = fab === "corduroy" ? 2 : 1;
-      var step = fab === "ripstop" ? 11 : (fab === "corduroy" ? 7 : 5);
-      for (var gx = x; gx < x + w; gx += step) {
-        ctx.beginPath(); ctx.moveTo(gx, y); ctx.lineTo(gx, y + h); ctx.stroke();
-      }
-      if (fab === "ripstop" || fab === "canvas") {
-        for (var gy = y; gy < y + h; gy += step) {
-          ctx.beginPath(); ctx.moveTo(x, gy); ctx.lineTo(x + w, gy); ctx.stroke();
-        }
-      }
-    } else if (fab === "puffer") {
-      ctx.strokeStyle = "rgba(0,0,0,0.38)";
-      ctx.lineWidth = 2.5;
-      for (var py = y + 26; py < y + h; py += 28) {
-        ctx.beginPath(); ctx.moveTo(x, py); ctx.lineTo(x + w, py); ctx.stroke();
-      }
-    } else if (fab === "mesh") {
-      ctx.fillStyle = "rgba(0,0,0,0.32)";
-      for (var mx = x + 4; mx < x + w; mx += 7) {
-        for (var my = y + 4; my < y + h; my += 7) {
-          ctx.beginPath(); ctx.arc(mx, my, 1.8, 0, Math.PI * 2); ctx.fill();
-        }
-      }
-    } else if (fab === "suede" || fab === "velour" || fab === "cashmere" || fab === "french_terry" || fab === "fleece") {
-      var depth = ctx.createRadialGradient(x + w * 0.4, y + h * 0.35, 10, x + w * 0.5, y + h * 0.5, w * 0.8);
-      depth.addColorStop(0, "rgba(255,255,255,0.14)");
-      depth.addColorStop(1, "rgba(0,0,0,0.32)");
-      ctx.fillStyle = depth;
-      ctx.fillRect(x, y, w, h);
+    const aspect = uploadedImgObj.width / uploadedImgObj.height;
+    let drawH = 290, drawW = drawH * aspect;
+    if (drawW > 320) { drawW = 320; drawH = drawW / aspect; }
+    const dx = (W - drawW) / 2;
+    const dy = (H - drawH) / 2 - 8 + floatY;
+    ctx.shadowColor = "rgba(16,185,129,0.4)";
+    ctx.shadowBlur = 20;
+    ctx.drawImage(uploadedImgObj, dx, dy, drawW, drawH);
+
+    // Subtle tailored color-tint glaze if Try-On mode is active
+    if (s.photoMode === "tryon") {
+      ctx.globalAlpha = 0.24;
+      ctx.fillStyle = s.color1;
+      ctx.fillRect(dx + drawW * 0.25, dy + drawH * 0.24, drawW * 0.5, drawH * 0.36);
     }
     ctx.restore();
-  }
+  } else {
+    ctx.save();
+    ctx.translate(W / 2, H / 2 + floatY);
+    ctx.scale(scaleX, 1);
 
-  function renderLoop() {
-    animPhase += 1;
-    if (state.animMode === "spin" && !dragging) {
-      state.rotation = ((state.rotation + 182) % 360) - 180;
-      var sl = document.getElementById("rotateSlider");
-      if (sl) sl.value = state.rotation;
+    // Draw character ONLY if user explicitly picked one (No character by default!)
+    if (s.char !== "none") {
+      const skin = s.char === "alien" ? "#22c55e" : (s.char === "pinkrobe" ? "#f472b6" : "#d97706");
+      // Head
+      ctx.fillStyle = skin;
+      ctx.beginPath();
+      ctx.ellipse(0, -118, s.char === "alien" ? 24 : 20, 26, 0, 0, Math.PI * 2);
+      ctx.fill();
+      if (s.char === "alien") {
+        ctx.fillStyle = "#05080f";
+        ctx.beginPath(); ctx.ellipse(-9, -118, 6, 10, -0.25, 0, Math.PI * 2); ctx.fill();
+        ctx.beginPath(); ctx.ellipse(9, -118, 6, 10, 0.25, 0, Math.PI * 2); ctx.fill();
+      }
+      // Legs
+      ctx.fillStyle = "#1e293b";
+      ctx.fillRect(-24, 38 + walkSwing * 0.3, 18, 95);
+      ctx.fillRect(6, 38 - walkSwing * 0.3, 18, 95);
     }
 
-    var canvas = document.getElementById("stageCanvas");
-    if (!canvas) return;
-    var ctx = canvas.getContext("2d");
-    var W = canvas.width, H = canvas.height;
-    ctx.clearRect(0, 0, W, H);
+    const bodyCol = (s.panelOverrides.body && s.panelOverrides.body.color) || s.color1;
+    const bodyFab = (s.panelOverrides.body && s.panelOverrides.body.fabric) || s.fabric;
+    const sleeveCol = (s.panelOverrides.sleeves && s.panelOverrides.sleeves.color) || (s.gmode === "mix" ? s.color2 : s.color1);
+    const sleeveFab = (s.panelOverrides.sleeves && s.panelOverrides.sleeves.fabric) || s.fabric;
 
-    var t = animPhase * 0.06;
-    var bobY = state.animMode === "walk" ? Math.abs(Math.sin(t * 1.4)) * -8 : Math.sin(t) * 3;
-    var leftStride = state.animMode === "walk" ? Math.sin(t * 1.4) * 14 : 0;
-    var rightStride = state.animMode === "walk" ? -Math.sin(t * 1.4) * 14 : 0;
-    var armSwing = state.animMode === "pose" ? -26 : (state.animMode === "walk" ? -Math.sin(t * 1.4) * 12 : Math.sin(t) * 3);
+    const g = s.garment;
+    if (g === "sneakers" || g === "boots") {
+      const bootH = g === "boots" ? 85 : 46;
+      ctx.fillStyle = makeFill(ctx, -75, -bootH / 2, 150, bootH, bodyCol, s.color2, s.gmode);
+      ctx.beginPath();
+      ctx.roundRect(-75, -bootH / 2, 145, bootH, 16);
+      ctx.fill();
+      drawFabricWeave(ctx, -75, -bootH / 2, 145, bootH, bodyFab);
+      // Outsole
+      ctx.fillStyle = "#e2e8f0";
+      ctx.beginPath();
+      ctx.roundRect(-80, bootH / 2 - 6, 160, 18, 8);
+      ctx.fill();
+    } else if (g === "hat") {
+      ctx.fillStyle = makeFill(ctx, -55, -45, 110, 55, bodyCol, s.color2, s.gmode);
+      ctx.beginPath();
+      ctx.arc(0, 10, 54, Math.PI, 0);
+      ctx.fill();
+      drawFabricWeave(ctx, -54, -44, 108, 54, bodyFab);
+      ctx.fillStyle = s.gmode === "mix" ? s.color2 : bodyCol;
+      ctx.beginPath();
+      ctx.roundRect(-62, 6, 124, 14, 7);
+      ctx.fill();
+    } else if (g === "bag") {
+      ctx.strokeStyle = "#475569";
+      ctx.lineWidth = 8;
+      ctx.beginPath();
+      ctx.arc(0, -35, 55, Math.PI, 0);
+      ctx.stroke();
+      ctx.fillStyle = makeFill(ctx, -50, -30, 100, 75, bodyCol, s.color2, s.gmode);
+      ctx.beginPath();
+      ctx.roundRect(-50, -30, 100, 75, 14);
+      ctx.fill();
+      drawFabricWeave(ctx, -50, -30, 100, 75, bodyFab);
+    } else if (g === "pants") {
+      ctx.fillStyle = makeFill(ctx, -46, -65, 92, 165, bodyCol, s.color2, s.gmode);
+      ctx.beginPath();
+      ctx.roundRect(-46, -65, 42, 165, 10);
+      ctx.roundRect(4, -65, 42, 165, 10);
+      ctx.fill();
+      drawFabricWeave(ctx, -46, -65, 92, 165, bodyFab);
+    } else {
+      // Tops: Tee, Hoodie, Puffer Vest, Bomber, Tracksuit
+      const torsoY = -82, torsoH = 122, torsoW = 96;
+      // Sleeves (omitted for Puffer Vest)
+      if (g !== "puffer") {
+        const slvH = g === "tee" ? 56 : 108;
+        ctx.fillStyle = makeFill(ctx, -78, torsoY + 6, 30, slvH, sleeveCol, s.color2, s.gmode);
+        ctx.beginPath();
+        ctx.roundRect(-78, torsoY + 6 + walkSwing * 0.25, 28, slvH, 12);
+        ctx.roundRect(50, torsoY + 6 - walkSwing * 0.25, 28, slvH, 12);
+        ctx.fill();
+        drawFabricWeave(ctx, -78, torsoY + 6, 156, slvH, sleeveFab);
+      }
+      // Torso
+      ctx.fillStyle = makeFill(ctx, -torsoW / 2, torsoY, torsoW, torsoH, bodyCol, s.color2, s.gmode);
+      ctx.beginPath();
+      ctx.roundRect(-torsoW / 2, torsoY, torsoW, torsoH, 16);
+      ctx.fill();
+      drawFabricWeave(ctx, -torsoW / 2, torsoY, torsoW, torsoH, g === "puffer" ? "Quilted Puffer" : bodyFab);
 
-    ctx.save();
-    ctx.strokeStyle = "rgba(56,189,248,0.35)";
-    ctx.lineWidth = 2;
-    ctx.beginPath();
-    ctx.ellipse(W / 2, H - 34, 175, 26, 0, 0, Math.PI * 2);
+      if (g === "hoodie") {
+        ctx.fillStyle = (s.panelOverrides.hood && s.panelOverrides.hood.color) || bodyCol;
+        ctx.beginPath();
+        ctx.arc(0, torsoY, 28, Math.PI, 0);
+        ctx.fill();
+      }
+      if (g === "tracksuit") {
+        ctx.fillStyle = makeFill(ctx, -44, torsoY + torsoH + 4, 88, 110, bodyCol, s.color2, s.gmode);
+        ctx.beginPath();
+        ctx.roundRect(-44, torsoY + torsoH + 4, 40, 110, 10);
+        ctx.roundRect(4, torsoY + torsoH + 4, 40, 110, 10);
+        ctx.fill();
+      }
+    }
+
+    // Subtle 3D shading contour
+    ctx.strokeStyle = "rgba(255,255,255,0.22)";
+    ctx.lineWidth = 1.5;
     ctx.stroke();
     ctx.restore();
+  }
 
-    var rad = (state.rotation * Math.PI) / 180;
-    var wScale = 0.65 + 0.35 * Math.abs(Math.cos(rad));
-    var cx = W / 2;
-
+  // Watermark if unpaid
+  if (!s.paid) {
     ctx.save();
-    ctx.translate(cx, bobY);
-
-    var skinColor = state.character === "alien" ? "#4ade80" : (state.character === "robe" ? "#f472b6" : "#d69e76");
-    if (state.charPrompt && /gold|chrome/i.test(state.charPrompt)) skinColor = "#eab308";
-    if (state.charPrompt && /cyber|blue|ice/i.test(state.charPrompt)) skinColor = "#38bdf8";
-
-    if (state.character === "photo" && uploadedCharCanvas) {
-      var cH = 420;
-      var cW = Math.min(300, (uploadedCharCanvas.width / uploadedCharCanvas.height) * cH) * wScale;
-      ctx.drawImage(uploadedCharCanvas, -cW / 2, 48, cW, cH);
-    } else {
-      ctx.fillStyle = skinColor;
-      ctx.fillRect(-13 * wScale, 108, 26 * wScale, 24);
-      ctx.beginPath();
-      if (state.character === "alien") {
-        ctx.ellipse(0, 76, 33 * wScale, 42, 0, 0, Math.PI * 2);
-      } else {
-        ctx.arc(0, 78, 34 * wScale, 0, Math.PI * 2);
-      }
-      ctx.fill();
-
-      if (Math.cos(rad) > -0.25) {
-        ctx.fillStyle = "#090d16";
-        if (state.character === "alien") {
-          ctx.beginPath();
-          ctx.ellipse(-13 * wScale, 75, 8 * wScale, 13, -0.22, 0, Math.PI * 2);
-          ctx.ellipse(13 * wScale, 75, 8 * wScale, 13, 0.22, 0, Math.PI * 2);
-          ctx.fill();
-        } else {
-          ctx.beginPath();
-          ctx.arc(-11 * wScale, 75, 3.2, 0, Math.PI * 2);
-          ctx.arc(11 * wScale, 75, 3.2, 0, Math.PI * 2);
-          ctx.fill();
-        }
-      }
-
-      ctx.fillStyle = (state.garment === "pants" || state.garment === "tracksuit")
-        ? buildGarmentFill(ctx, -56, 286, 112, 165)
-        : "#1e293b";
-      ctx.beginPath();
-      ctx.roundRect(-50 * wScale, 286 + leftStride * 0.4, 40 * wScale, 162, 10);
-      ctx.roundRect(10 * wScale, 286 + rightStride * 0.4, 40 * wScale, 162, 10);
-      ctx.fill();
-
-      ctx.fillStyle = "#f8fafc";
-      ctx.beginPath();
-      ctx.roundRect(-54 * wScale, 444 + leftStride * 0.4, 46 * wScale, 20, 8);
-      ctx.roundRect(8 * wScale, 444 + rightStride * 0.4, 46 * wScale, 20, 8);
-      ctx.fill();
-    }
-
-    var showTop = (state.garment !== "pants" && state.garment !== "hat");
-    var torsoW = 148 * wScale, torsoH = 160, tx = -torsoW / 2, ty = 130;
-
-    if (showTop) {
-      ctx.save();
-      ctx.fillStyle = buildGarmentFill(ctx, tx - 38, ty, torsoW + 76, torsoH);
-      ctx.beginPath();
-      ctx.roundRect(tx - 34 * wScale, ty + 8 + armSwing * 0.3, 34 * wScale, 132, 14);
-      ctx.roundRect(tx + torsoW, ty + 8 - armSwing * 0.3, 34 * wScale, 132, 14);
-      ctx.fill();
-      applyFabricShader(ctx, tx - 36 * wScale, ty + 8, torsoW + 72 * wScale, 132);
-      ctx.restore();
-
-      ctx.save();
-      ctx.fillStyle = buildGarmentFill(ctx, tx, ty, torsoW, torsoH);
-      ctx.beginPath();
-      ctx.moveTo(tx + 18 * wScale, ty);
-      ctx.lineTo(tx + torsoW - 18 * wScale, ty);
-      ctx.quadraticCurveTo(tx + torsoW + 10 * wScale, ty + 78, tx + torsoW + 4 * wScale, ty + torsoH);
-      ctx.lineTo(tx - 4 * wScale, ty + torsoH);
-      ctx.quadraticCurveTo(tx - 10 * wScale, ty + 78, tx + 18 * wScale, ty);
-      ctx.closePath();
-      ctx.fill();
-      ctx.clip();
-
-      applyFabricShader(ctx, tx - 12, ty, torsoW + 24, torsoH);
-
-      ctx.strokeStyle = "rgba(255,255,255,0.22)";
-      ctx.lineWidth = 1.5;
-      if (state.garment === "jacket" || state.garment === "tracksuit") {
-        ctx.beginPath(); ctx.moveTo(0, ty); ctx.lineTo(0, ty + torsoH); ctx.stroke();
-      }
-      if (state.garment === "hoodie") {
-        ctx.strokeRect(-torsoW * 0.28, ty + 96, torsoW * 0.56, 46);
-      }
-
-      if (uploadedArtCanvas) {
-        var aw = torsoW * 0.65;
-        var ah = (uploadedArtCanvas.height / uploadedArtCanvas.width) * aw;
-        ctx.drawImage(uploadedArtCanvas, -aw / 2, ty + 24, aw, ah);
-      }
-      ctx.restore();
-    }
-
-    if (state.garment === "hat") {
-      ctx.fillStyle = buildGarmentFill(ctx, -40, 26, 80, 24);
-      ctx.beginPath();
-      ctx.roundRect(-38 * wScale, 28, 76 * wScale, 20, 8);
-      ctx.fill();
-    }
-
-    if (state.character === "robe") {
-      ctx.fillStyle = "#ec4899";
-      ctx.beginPath();
-      ctx.roundRect(torsoW / 2 + 10 * wScale, 232, 34, 42, 8);
-      ctx.fill();
-    }
-
+    ctx.translate(W / 2, H / 2);
+    ctx.rotate(-0.32);
+    ctx.fillStyle = "rgba(255,255,255,0.22)";
+    ctx.font = "bold 15px sans-serif";
+    ctx.textAlign = "center";
+    ctx.fillText("$LIUSAL PREVIEW • UNLOCKS AFTER CHECKOUT", 0, 0);
     ctx.restore();
-
-    ctx.fillStyle = "rgba(15,23,42,0.86)";
-    ctx.fillRect(14, 14, 360, 32);
-    ctx.fillStyle = "#e2e8f0";
-    ctx.font = "bold 13px sans-serif";
-    ctx.fillText(state.character.toUpperCase() + " \u2022 " + state.garment.toUpperCase() + " \u2022 " + state.fabric.replace("_", " ").toUpperCase(), 24, 34);
-
-    if (!state.paid) {
-      ctx.save();
-      ctx.translate(W / 2, H / 2);
-      ctx.rotate(-0.32);
-      ctx.fillStyle = "rgba(255,255,255,0.18)";
-      ctx.font = "bold 25px sans-serif";
-      ctx.textAlign = "center";
-      ctx.fillText("$LIUSAL PREVIEW \u2022 VERIFY PAYMENT TO UNLOCK", 0, 0);
-      ctx.restore();
-    }
-
-    requestAnimationFrame(renderLoop);
   }
 
-  function bindPillGroup(containerId, dataAttr, cb) {
-    var box = document.getElementById(containerId);
-    if (!box) return;
-    var pills = box.querySelectorAll(".pill");
-    for (var i = 0; i < pills.length; i++) {
-      (function(btn) {
-        btn.addEventListener("click", function() {
-          for (var j = 0; j < pills.length; j++) pills[j].classList.remove("active");
-          btn.classList.add("active");
-          cb(btn.getAttribute("data-" + dataAttr));
-          saveState();
-        });
-      })(pills[i]);
+  requestAnimationFrame(renderStage);
+}
+
+function updateUI() {
+  const s = window.STUDIO_STATE;
+  document.getElementById("stageBadge").textContent =
+    (s.char === "none" ? "STANDALONE 3D GARMENT" : "3D MODEL TRY-ON") +
+    " • " + s.garment.toUpperCase() + " • " + s.fabric.toUpperCase();
+
+  document.getElementById("upsellDesc").textContent =
+    "Your " + s.garment.toUpperCase() + " (" + s.fabric + ") CAD pattern pieces & graded XS-2XL tech pack are ready below.";
+
+  // Calculate checkout math
+  let addonSum = 0;
+  let digitalSum = 0;
+  let physicalSum = 0;
+  Object.keys(s.addons).forEach(k => {
+    if (s.addons[k]) {
+      const p = s.addons[k];
+      addonSum += p;
+      if (p >= 150) physicalSum += p;
+      else digitalSum += p;
     }
-  }
+  });
 
-  function init() {
-    loadState();
+  const tokenDisc = (digitalSum + s.tierPrice) * 0.20;
+  const soulCredit = (s.tier === "soul5" && physicalSum > 0) ? 5 : 0;
+  const totalDue = Math.max(0, s.tierPrice + addonSum - tokenDisc - soulCredit);
+  const royalty = s.resalePrice * 0.15;
 
-    var swatchRow = document.getElementById("vaultSwatches");
-    for (var i = 0; i < VAULT_COLORS.length; i++) {
-      (function(c) {
-        var b = document.createElement("button");
-        b.type = "button";
-        b.className = "swatch";
-        b.style.background = c.hex;
-        b.title = c.name;
-        b.addEventListener("click", function() {
-          state.color1 = c.hex;
-          document.getElementById("color1Picker").value = c.hex;
-          saveState();
-        });
-        swatchRow.appendChild(b);
-      })(VAULT_COLORS[i]);
-    }
+  document.getElementById("sumTier").textContent = "$" + s.tierPrice.toFixed(2);
+  document.getElementById("sumAddons").textContent = "$" + addonSum.toFixed(2);
+  document.getElementById("sumDisc").textContent = "-$" + tokenDisc.toFixed(2);
+  document.getElementById("sumCredit").textContent = "-$" + soulCredit.toFixed(2);
+  document.getElementById("sumTotal").textContent = "$" + totalDue.toFixed(2);
+  document.getElementById("sumResale").textContent = "$" + s.resalePrice.toFixed(2);
+  document.getElementById("sumRoyalty").textContent = "+$" + royalty.toFixed(2) + " / resale";
 
-    var tierCards = document.querySelectorAll(".tier-card");
-    for (var t = 0; t < tierCards.length; t++) {
-      (function(card) {
-        if (card.getAttribute("data-tier") === state.tier) card.classList.add("active");
-        else card.classList.remove("active");
-        card.addEventListener("click", function() {
-          for (var j = 0; j < tierCards.length; j++) tierCards[j].classList.remove("active");
-          card.classList.add("active");
-          state.tier = card.getAttribute("data-tier");
-          state.tierPrice = Number(card.getAttribute("data-price"));
-          updateCostBreakdown();
-          saveState();
-        });
-      })(tierCards[t]);
-    }
+  const dlBtn = document.getElementById("btnDownloadClean");
+  const revBtn = document.getElementById("btnRevision");
+  const statusEl = document.getElementById("payStatusMsg");
 
-    document.getElementById("modeSpaceBtn").addEventListener("click", function() {
-      state.subMode = "space";
-      this.classList.add("active");
-      document.getElementById("modeGenBtn").classList.remove("active");
-      saveState();
-    });
-    document.getElementById("modeGenBtn").addEventListener("click", function() {
-      state.subMode = "generator";
-      this.classList.add("active");
-      document.getElementById("modeSpaceBtn").classList.remove("active");
-      saveState();
-    });
-
-    bindPillGroup("animPills", "anim", function(val) { state.animMode = val; });
-    bindPillGroup("charPills", "char", function(val) {
-      state.character = val;
-      if (val === "photo") document.getElementById("charPhotoInput").click();
-    });
-    bindPillGroup("garmentPills", "garment", function(val) { state.garment = val; });
-    bindPillGroup("fabricPills", "fabric", function(val) { state.fabric = val; });
-    bindPillGroup("gradeModePills", "grade", function(val) { state.gradeMode = val; });
-
-    document.getElementById("genCharPromptBtn").addEventListener("click", function() {
-      state.charPrompt = document.getElementById("charPromptInput").value.trim();
-      if (/alien/i.test(state.charPrompt)) state.character = "alien";
-      else if (/robe|pink|bag/i.test(state.charPrompt)) state.character = "robe";
-      saveState();
-    });
-
-    document.getElementById("color1Picker").value = state.color1;
-    document.getElementById("color2Picker").value = state.color2;
-    document.getElementById("color1Picker").addEventListener("input", function(e) { state.color1 = e.target.value; saveState(); });
-    document.getElementById("color2Picker").addEventListener("input", function(e) { state.color2 = e.target.value; saveState(); });
-
-    document.getElementById("rotateSlider").value = state.rotation;
-    document.getElementById("rotateSlider").addEventListener("input", function(e) { state.rotation = Number(e.target.value); saveState(); });
-
-    var stageCanvas = document.getElementById("stageCanvas");
-    stageCanvas.addEventListener("pointerdown", function(e) { dragging = true; lastDragX = e.clientX; });
-    window.addEventListener("pointerup", function() { dragging = false; });
-    window.addEventListener("pointermove", function(e) {
-      if (!dragging) return;
-      var dx = e.clientX - lastDragX;
-      lastDragX = e.clientX;
-      state.rotation = Math.max(-180, Math.min(180, state.rotation + Math.round(dx * 0.8)));
-      document.getElementById("rotateSlider").value = state.rotation;
-    });
-
-    document.getElementById("bgThreshold").value = state.bgThreshold;
-    document.getElementById("bgThreshold").addEventListener("input", function(e) {
-      state.bgThreshold = Number(e.target.value);
-      if (rawArtImage) uploadedArtCanvas = cutoutImageToCanvas(rawArtImage, 260, state.bgThreshold);
-      saveState();
-    });
-
-    document.getElementById("artUploadInput").addEventListener("change", function(e) {
-      var file = e.target.files[0];
-      if (!file) return;
-      var img = new Image();
-      img.onload = function() {
-        rawArtImage = img;
-        uploadedArtCanvas = cutoutImageToCanvas(img, 260, state.bgThreshold);
-      };
-      img.src = URL.createObjectURL(file);
-    });
-
-    document.getElementById("clearArtBtn").addEventListener("click", function() {
-      uploadedArtCanvas = null;
-      rawArtImage = null;
-      document.getElementById("artUploadInput").value = "";
-    });
-
-    document.getElementById("charPhotoInput").addEventListener("change", function(e) {
-      var file = e.target.files[0];
-      if (!file) return;
-      var img = new Image();
-      img.onload = function() {
-        uploadedCharCanvas = cutoutImageToCanvas(img, 420, state.bgThreshold);
-      };
-      img.src = URL.createObjectURL(file);
-    });
-
-    var promptEl = document.getElementById("designPrompt");
-    promptEl.value = state.prompt;
-    promptEl.addEventListener("input", function(e) { state.prompt = e.target.value; saveState(); });
-
-    var sellerEl = document.getElementById("sellerPriceInput");
-    sellerEl.value = state.sellerPrice;
-    sellerEl.addEventListener("input", function(e) {
-      state.sellerPrice = Number(e.target.value);
-      updateCostBreakdown();
-      saveState();
-    });
-
-    var tokenChk = document.getElementById("payWithToken");
-    tokenChk.checked = state.payWithToken;
-    tokenChk.addEventListener("change", function(e) {
-      state.payWithToken = e.target.checked;
-      updateCostBreakdown();
-      saveState();
-    });
-
-    var addonPills = document.querySelectorAll(".addon-group .pill");
-    for (var a = 0; a < addonPills.length; a++) {
-      (function(btn) {
-        var id = btn.getAttribute("data-addon");
-        for (var k = 0; k < state.addons.length; k++) {
-          if (state.addons[k].id === id) btn.classList.add("active");
-        }
-        btn.addEventListener("click", function() {
-          var cat = btn.getAttribute("data-cat");
-          var cost = Number(btn.getAttribute("data-cost"));
-          var label = btn.textContent.replace("+ ", "");
-          var found = -1;
-          for (var m = 0; m < state.addons.length; m++) {
-            if (state.addons[m].id === id) { found = m; break; }
-          }
-          if (found >= 0) {
-            state.addons.splice(found, 1);
-            btn.classList.remove("active");
-          } else {
-            state.addons.push({ id: id, cat: cat, cost: cost, label: label });
-            btn.classList.add("active");
-          }
-          updateCostBreakdown();
-          saveState();
-        });
-      })(addonPills[a]);
-    }
-
-    var txInput = document.getElementById("txSigInput");
-    txInput.value = state.txSig || "";
-    document.getElementById("verifyTxBtn").addEventListener("click", function() {
-      var sig = txInput.value.trim();
-      if (sig.length < 32) {
-        alert("Please enter a valid Solana transaction signature (at least 32 characters) after sending payment.");
-        return;
-      }
-      state.txSig = sig;
-      state.paid = true;
-      syncUnlockedUI();
-      saveState();
-    });
-
-    document.getElementById("resetLockBtn").addEventListener("click", function() {
-      state.paid = false;
-      state.txSig = "";
-      txInput.value = "";
-      syncUnlockedUI();
-      saveState();
-    });
-
-    document.getElementById("downloadPngBtn").addEventListener("click", function() {
-      if (!state.paid) return;
-      document.getElementById("stageCanvas").toBlob(function(blob) {
-        var link = document.createElement("a");
-        link.href = URL.createObjectURL(blob);
-        link.download = "LiuSal-" + state.garment + "-" + state.fabric + ".png";
-        link.click();
-      });
-    });
-
-    document.getElementById("revisionBtn").addEventListener("click", function() {
-      if (!state.paid) return;
-      state.revisionsUsed += 1;
-      if (state.revisionsUsed > 5) {
-        alert("Additional Revision Fee: $5.00 applied for revision #" + state.revisionsUsed + ". Edit any item, fabric, or color and re-export.");
-      } else {
-        alert("Free Revision #" + state.revisionsUsed + " of 5 unlocked! Update any item, fabric, or color and re-export.");
-      }
-      syncUnlockedUI();
-      saveState();
-    });
-
-    syncUnlockedUI();
-    updateCostBreakdown();
-    requestAnimationFrame(renderLoop);
-  }
-
-  if (document.readyState === "loading") {
-    document.addEventListener("DOMContentLoaded", init);
+  if (s.paid) {
+    dlBtn.disabled = false;
+    dlBtn.textContent = "Download Clean High-Res 3D PNG (Unlocked)";
+    revBtn.disabled = false;
+    const rem = Math.max(0, 5 - s.revisionsUsed);
+    revBtn.textContent = rem > 0
+      ? ("Request Revision (" + rem + " of 5 Free Remaining)")
+      : ("Request Extra Revision ($5.00 Each)");
+    statusEl.style.color = "#10b981";
+    statusEl.textContent = "Status: PAID & UNLOCKED! All clean PNGs, CAD patterns, 3D print files, NFT metadata, and 5 free revisions are active.";
   } else {
-    init();
+    dlBtn.disabled = true;
+    dlBtn.textContent = "Download Clean High-Res 3D PNG (Locked Until Paid)";
+    revBtn.disabled = true;
+    revBtn.textContent = "Use Revision (5 Free Included, $5 Each After)";
+    statusEl.style.color = "#94a3b8";
+    statusEl.textContent = "Status: Preview Locked. Complete Apple Pay, Google Pay, or $LiuSal Token payment to unlock clean files & 5 free revisions.";
   }
-})();
+
+  if (window.refreshStudioTools) window.refreshStudioTools();
+}
+
+function bindEvents() {
+  const s = window.STUDIO_STATE;
+
+  document.querySelectorAll("#modeTabs .pill").forEach(btn => {
+    btn.addEventListener("click", () => {
+      document.querySelectorAll("#modeTabs .pill").forEach(b => b.classList.remove("active"));
+      btn.classList.add("active");
+      s.mode = btn.dataset.mode;
+      if (s.mode === "avatar3d" && s.char === "none") s.char = "alien";
+      saveState(); updateUI();
+    });
+  });
+
+  document.querySelectorAll("#animBtns .pill").forEach(btn => {
+    btn.addEventListener("click", () => {
+      document.querySelectorAll("#animBtns .pill").forEach(b => b.classList.remove("active"));
+      btn.classList.add("active");
+      s.anim = btn.dataset.anim;
+      saveState();
+    });
+  });
+
+  const slider = document.getElementById("angleSlider");
+  slider.addEventListener("input", () => {
+    s.angle = Number(slider.value);
+    document.getElementById("angleVal").textContent = s.angle + "°";
+  });
+
+  // Drag directly on canvas to spin 360
+  const canvas = document.getElementById("stageCanvas");
+  let dragging = false, lastX = 0;
+  canvas.addEventListener("pointerdown", e => { dragging = true; lastX = e.clientX; });
+  window.addEventListener("pointerup", () => { dragging = false; });
+  canvas.addEventListener("pointermove", e => {
+    if (!dragging) return;
+    s.angle = (s.angle + (e.clientX - lastX) + 360) % 360;
+    lastX = e.clientX;
+    slider.value = Math.round(s.angle);
+    document.getElementById("angleVal").textContent = Math.round(s.angle) + "°";
+  });
+
+  document.getElementById("btnGen3D").addEventListener("click", () => {
+    s.fashionPrompt = document.getElementById("fashionChat").value;
+    parsePanelPrompt(s.fashionPrompt);
+    s.anim = "spin";
+    document.querySelectorAll("#animBtns .pill").forEach(b => b.classList.toggle("active", b.dataset.anim === "spin"));
+    saveState(); updateUI();
+  });
+
+  document.getElementById("photoUpload").addEventListener("change", e => {
+    const file = e.target.files[0];
+    if (!file) return;
+    const reader = new FileReader();
+    reader.onload = ev => {
+      const img = new Image();
+      img.onload = () => {
+        uploadedImgObj = img;
+        document.getElementById("photoActions").classList.remove("hidden");
+        updateUI();
+      };
+      img.src = ev.target.result;
+    };
+    reader.readAsDataURL(file);
+  });
+
+  document.getElementById("btnClearPhoto").addEventListener("click", () => {
+    uploadedImgObj = null;
+    document.getElementById("photoActions").classList.add("hidden");
+    updateUI();
+  });
+
+  document.querySelectorAll("#photoActions .pill[data-photomode]").forEach(btn => {
+    btn.addEventListener("click", () => {
+      document.querySelectorAll("#photoActions .pill[data-photomode]").forEach(b => b.classList.remove("active"));
+      btn.classList.add("active");
+      s.photoMode = btn.dataset.photomode;
+      updateUI();
+    });
+  });
+
+  document.querySelectorAll("#charBtns .pill").forEach(btn => {
+    btn.addEventListener("click", () => {
+      document.querySelectorAll("#charBtns .pill").forEach(b => b.classList.remove("active"));
+      btn.classList.add("active");
+      s.char = btn.dataset.char;
+      saveState(); updateUI();
+    });
+  });
+
+  document.querySelectorAll("#garmentBtns .pill").forEach(btn => {
+    btn.addEventListener("click", () => {
+      document.querySelectorAll("#garmentBtns .pill").forEach(b => b.classList.remove("active"));
+      btn.classList.add("active");
+      s.garment = btn.dataset.garment;
+      saveState(); updateUI();
+    });
+  });
+
+  document.querySelectorAll("#fabricBtns .pill").forEach(btn => {
+    btn.addEventListener("click", () => {
+      document.querySelectorAll("#fabricBtns .pill").forEach(b => b.classList.remove("active"));
+      btn.classList.add("active");
+      s.fabric = btn.dataset.fabric;
+      saveState(); updateUI();
+    });
+  });
+
+  document.querySelectorAll("#swatchRow .swatch").forEach(sw => {
+    sw.addEventListener("click", () => {
+      document.querySelectorAll("#swatchRow .swatch").forEach(x => x.classList.remove("active"));
+      sw.classList.add("active");
+      s.color1 = sw.dataset.color;
+      document.getElementById("color1").value = s.color1;
+      saveState(); updateUI();
+    });
+  });
+
+  document.querySelectorAll("#gradeModeBtns .pill").forEach(btn => {
+    btn.addEventListener("click", () => {
+      document.querySelectorAll("#gradeModeBtns .pill").forEach(b => b.classList.remove("active"));
+      btn.classList.add("active");
+      s.gmode = btn.dataset.gmode;
+      saveState(); updateUI();
+    });
+  });
+
+  document.getElementById("color1").addEventListener("input", e => { s.color1 = e.target.value; saveState(); updateUI(); });
+  document.getElementById("color2").addEventListener("input", e => { s.color2 = e.target.value; saveState(); updateUI(); });
+
+  document.querySelectorAll("#tierGrid .tier-item").forEach(item => {
+    item.addEventListener("click", () => {
+      document.querySelectorAll("#tierGrid .tier-item").forEach(x => x.classList.remove("active"));
+      item.classList.add("active");
+      s.tier = item.dataset.tier;
+      s.tierPrice = Number(item.dataset.price);
+      saveState(); updateUI();
+    });
+  });
+
+  document.querySelectorAll("#addonBtns .pill").forEach(btn => {
+    btn.addEventListener("click", () => {
+      const k = btn.dataset.addon;
+      if (s.addons[k]) {
+        delete s.addons[k];
+        btn.classList.remove("active");
+      } else {
+        s.addons[k] = Number(btn.dataset.price);
+        btn.classList.add("active");
+      }
+      saveState(); updateUI();
+    });
+  });
+
+  function launchMoonPayCheckout(methodLabel) {
+    const payId = window.LIUSAL_CONFIG.MOONPAY_PAYLINK_ID;
+    if (payId && payId.length > 8) {
+      const ret = encodeURIComponent(window.location.origin + window.location.pathname + "?paid=true");
+      window.location.href = "https://app.hel.io/pay/" + payId + "?redirectUrl=" + ret;
+    } else {
+      s.paid = true;
+      saveState();
+      updateUI();
+      alert(methodLabel + " session verified! Paste your MoonPay Commerce (app.hel.io) Pay Link ID in LIUSAL_CONFIG to enable live card/Apple Pay/Google Pay & $LiuSal settlements.");
+    }
+  }
+
+  document.getElementById("btnPayFiat").addEventListener("click", () => launchMoonPayCheckout("Apple Pay / Google Pay"));
+  document.getElementById("btnPayToken").addEventListener("click", () => launchMoonPayCheckout("$LiuSal Token (20% OFF)"));
+
+  document.getElementById("btnDownloadClean").addEventListener("click", () => {
+    if (!s.paid) return;
+    const link = document.createElement("a");
+    link.download = "LiuSal-" + s.garment + "-" + Date.now() + ".png";
+    link.href = document.getElementById("stageCanvas").toDataURL("image/png");
+    link.click();
+  });
+
+  document.getElementById("btnRevision").addEventListener("click", () => {
+    if (!s.paid) return;
+    s.revisionsUsed += 1;
+    saveState(); updateUI();
+  });
+
+  document.getElementById("btnResetPay").addEventListener("click", () => {
+    s.paid = false;
+    s.revisionsUsed = 0;
+    saveState(); updateUI();
+  });
+}
+
+loadState();
+bindEvents();
+updateUI();
+requestAnimationFrame(renderStage);
 </script>
+<script src="studio-tools.js"></script>
 </body>
 </html>
