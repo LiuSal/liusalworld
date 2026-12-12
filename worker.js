@@ -8,8 +8,11 @@ const PUMPFUN_URL = "https://pump.fun/coin/" + LIUSAL_MINT;
 const DEXSCREENER_URL = "https://dexscreener.com/solana/" + LIUSAL_MINT;
 
 async function sendTelegramMessage(botToken, chatId, text, replyMarkup) {
-  if (!botToken) return;
-  const apiUrl = "https://api.telegram.org/bot" + botToken + "/sendMessage";
+  if (!botToken) {
+    return { ok: false, error: "Missing TELEGRAM_BOT_TOKEN in env" };
+  }
+  const cleanToken = String(botToken).trim();
+  const apiUrl = "https://api.telegram.org/bot" + cleanToken + "/sendMessage";
   const payload = {
     chat_id: chatId,
     text,
@@ -19,11 +22,22 @@ async function sendTelegramMessage(botToken, chatId, text, replyMarkup) {
   if (replyMarkup) {
     payload.reply_markup = replyMarkup;
   }
-  await fetch(apiUrl, {
+  let res = await fetch(apiUrl, {
     method: "POST",
     headers: { "Content-Type": "application/json" },
     body: JSON.stringify(payload)
   });
+  let data = await res.json();
+  if (!data.ok && data.description && data.description.includes("parse entities")) {
+    delete payload.parse_mode;
+    res = await fetch(apiUrl, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify(payload)
+    });
+    data = await res.json();
+  }
+  return data;
 }
 
 async function fetchWithTimeout(url, ms = 4500) {
@@ -115,7 +129,12 @@ export default {
 
     if (url.pathname === "/telegram-webhook" || url.pathname === "/.netlify/functions/telegram-webhook") {
       if (request.method !== "POST") {
-        return new Response("LiuSal Telegram Webhook Active", { status: 200 });
+        const hasToken = Boolean(env.TELEGRAM_BOT_TOKEN && String(env.TELEGRAM_BOT_TOKEN).trim());
+        const tokenPrefix = hasToken ? String(env.TELEGRAM_BOT_TOKEN).trim().slice(0, 6) + "..." : "MISSING";
+        return new Response(
+          JSON.stringify({ status: "LiuSal Telegram Webhook Active", tokenLoaded: hasToken, tokenStartsWith: tokenPrefix }),
+          { status: 200, headers: { "Content-Type": "application/json" } }
+        );
       }
 
       try {
@@ -132,9 +151,10 @@ export default {
         const cmdToken = parts[0].toLowerCase();
         const cmd = cmdToken.includes("@") ? cmdToken.split("@")[0] : cmdToken;
         const hasExtraArgs = parts.length > 1;
+        let tgResult = { ok: true, note: "Unhandled command" };
 
         if (cmd === "/start" || (cmd === "/play" && !hasExtraArgs)) {
-          await sendTelegramMessage(
+          tgResult = await sendTelegramMessage(
             botToken,
             chatId,
             "👽🚐 *ENTER $LiuSal WORLD NOW*\nDress your alien, walk the showroom, chill in the camo pods, and check live vaults.",
@@ -146,7 +166,7 @@ export default {
             }
           );
         } else if (cmd === "/fitcheck") {
-          await sendTelegramMessage(
+          tgResult = await sendTelegramMessage(
             botToken,
             chatId,
             "👕✨ *$LiuSal 3D & AI FitCheck Studio*\n\nUpload any 2D shirt, hoodie, or jacket and tailor it onto your alien character with Gemini AI.",
@@ -157,7 +177,7 @@ export default {
             }
           );
         } else if (cmd === "/alpha") {
-          await sendTelegramMessage(
+          tgResult = await sendTelegramMessage(
             botToken,
             chatId,
             "🔐 *$LiuSal Private Alpha Group ($25 in $LiuSal)*\n\nConnect your Solana wallet in-game and send ~$25 in $LiuSal to the verified Alpha Treasury (`" + ALPHA_TREASURY + "`) to unlock your private invite link automatically.",
@@ -169,7 +189,7 @@ export default {
           );
         } else if (cmd === "/price") {
           const priceInfo = await fetchLivePriceText();
-          await sendTelegramMessage(botToken, priceInfo, {
+          tgResult = await sendTelegramMessage(botToken, priceInfo, {
             inline_keyboard: [
               [
                 { text: "📊 DexScreener Live", url: DEXSCREENER_URL },
@@ -179,7 +199,7 @@ export default {
             ]
           });
         } else if (cmd === "/buy") {
-          await sendTelegramMessage(
+          tgResult = await sendTelegramMessage(
             botToken,
             chatId,
             "💊 *Buy $LiuSal on Pump.fun Bonding Curve*\n\nContract Address (Token-2022):\n`" + LIUSAL_MINT + "`",
@@ -191,7 +211,7 @@ export default {
             }
           );
         } else if (cmd === "/vault" || cmd === "/vaults") {
-          await sendTelegramMessage(
+          tgResult = await sendTelegramMessage(
             botToken,
             chatId,
             "🛡️ *$LiuSal Verified On-Chain Vaults*\n\n• *Mint:* `" + LIUSAL_MINT + "`\n• *LP Vault:* `" + LP_VAULT + "`\n• *Alpha Treasury:* `" + ALPHA_TREASURY + "`",
@@ -204,8 +224,16 @@ export default {
           );
         }
 
-        return new Response("OK", { status: 200 });
+        if (!tgResult.ok) {
+          console.error("Telegram API error:", JSON.stringify(tgResult));
+        }
+
+        return new Response(JSON.stringify(tgResult), {
+          status: 200,
+          headers: { "Content-Type": "application/json" }
+        });
       } catch (err) {
+        console.error("Webhook exception:", err.message);
         return new Response("Handled: " + err.message, { status: 200 });
       }
     }
