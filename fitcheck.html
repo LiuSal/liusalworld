@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>$LiuSal World — Complete 3D Fashion, CAD Pattern &amp; NFT Studio</title>
+<title>$LiuSal World — Complete 8-Tier Fashion, Room, CAD &amp; NFT Studio</title>
 <style>
   :root {
     --bg: #0b0e14;
@@ -24,7 +24,7 @@
     color: var(--text);
     font-size: 16px;
     line-height: 1.5;
-    padding-bottom: 72px;
+    padding-bottom: 76px;
   }
   header {
     background: linear-gradient(135deg, #111827, #0f172a);
@@ -48,7 +48,7 @@
     margin: 0 0 12px; font-size: 19px; display: flex;
     justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px;
   }
-  .tiers { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 14px; }
+  .tiers { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 14px; }
   .tier-card {
     background: var(--card); border: 2px solid var(--border);
     border-radius: 14px; padding: 16px; cursor: pointer;
@@ -90,7 +90,7 @@
   .pill.active { border-color: var(--accent); background: #143322; color: #86efac; font-weight: 700; }
   .swatch-row { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 10px; }
   .swatch { width: 30px; height: 30px; border-radius: 50%; border: 2px solid #fff3; cursor: pointer; }
-  input[type="text"], select, textarea {
+  input[type="text"], input[type="number"], select, textarea {
     width: 100%; background: #0e131d; border: 1px solid var(--border);
     border-radius: 10px; color: var(--text); font-size: 16px; padding: 10px 12px;
   }
@@ -129,50 +129,63 @@
 <body>
 
 <header>
-  <h1>$LiuSal World — Complete 3D Fashion, CAD &amp; NFT Studio</h1>
-  <p>3D Fabric Space • AI Image Swap • 2D CAD Patterns &amp; Tech Pack • .STL / .GLB 3D Print • NFT Metadata</p>
+  <h1>$LiuSal World — Complete 8-Tier Fashion, Room, CAD &amp; NFT Studio</h1>
+  <p>Full Business Plan Catalog • 3D Fabric Space • CAD Patterns &amp; Tech Pack • .STL / .GLB • Room Minting &amp; Alpha VIP</p>
   <div class="badge-bar">
     <span class="badge">Auto-Saved Locally</span>
-    <span class="badge">25% OFF in $LiuSal</span>
+    <span class="badge">20% OFF Files &amp; Packs in $LiuSal</span>
     <span class="badge">15% Creator Resale Royalty</span>
+    <span class="badge">10%–15% Room Merch Commission</span>
     <span class="badge">5 Free Revisions ($5 After)</span>
   </div>
 </header>
 
 <div class="container">
 
-  <!-- STEP 1: BUSINESS PLAN TIERS -->
+  <!-- STEP 1: COMPLETE BUSINESS PLAN ACCESS & MEMBERSHIP TIERS -->
   <div class="section">
     <h2 class="section-title">
-      <span>1. Business Plan Levels &amp; Creator Perks</span>
+      <span>1. Business Plan Access, NFT &amp; Membership Tiers</span>
       <span class="status-pill" id="saveIndicator">Progress Saved</span>
     </h2>
     <div class="tiers" id="tierCards">
       <div class="tier-card" data-tier="burn" data-price="2">
-        <strong>Burn-to-Flex Alpha Pass</strong>
-        <div class="tier-price">$2 <small style="font-size:13px;color:var(--muted)">in $LiuSal</small></div>
+        <strong>Burn-to-Flex Effect</strong>
+        <div class="tier-price">$2 <small style="font-size:13px;color:var(--muted)">burned in $LiuSal</small></div>
         <ul class="tier-list">
-          <li>Unlocks 1 of 6 Alpha Holder Passes</li>
+          <li><strong>CFTS LiuSal Words Burning</strong> animation</li>
+          <li>Downloadable <strong>PNG flex card</strong> + 1 of 6 Alpha Holder Passes</li>
           <li>Collect all 6 passes = <strong>FREE IRL Merch</strong></li>
-          <li>Full 3D preview + auto-saved workspace</li>
         </ul>
       </div>
       <div class="tier-card active" data-tier="soulbound" data-price="5">
-        <strong>Personal Soulbound Fit NFT</strong>
-        <div class="tier-price">$5 <small style="font-size:13px;color:var(--muted)">1-of-1 Bound</small></div>
+        <strong>In-Game Personality Wearable</strong>
+        <div class="tier-price">$5 <small style="font-size:13px;color:var(--muted)">in $LiuSal • Soulbound cNFT</small></div>
         <ul class="tier-list">
-          <li>Unlocks clean PNG, CAD, .STL/.GLB &amp; NFT files</li>
+          <li>Instant outfit equip on your walking avatar</li>
+          <li>Non-transferable <strong>Soulbound cNFT</strong> bound to your wallet</li>
           <li>Includes <strong>$5 credit</strong> toward physical sample</li>
           <li><strong>5 free revisions</strong> on your build ($5 after)</li>
         </ul>
       </div>
       <div class="tier-card" data-tier="creator" data-price="25">
-        <strong>Creator 111-Cap Drop Edition</strong>
-        <div class="tier-price">$25 <small style="font-size:13px;color:var(--muted)">Commercial Drop</small></div>
+        <strong>Collector Wearable NFT (111 Cap)</strong>
+        <div class="tier-price">$25 <small style="font-size:13px;color:var(--muted)">in $LiuSal • 111 per Series</small></div>
         <ul class="tier-list">
-          <li>Mint up to 111 wearable NFT editions</li>
+          <li>Hard-capped at <strong>111 per Series</strong> (auto-rolls to next series at 111)</li>
+          <li>Avatar equip + transferable <strong>Metaplex pNFT</strong></li>
           <li><strong>15% Creator Royalty</strong> to your wallet on every resale</li>
-          <li><strong>5 free revisions</strong> across items on your build</li>
+          <li>Auto-entry into <strong>end-of-series $320 physical jacket raffle</strong></li>
+          <li><strong>5 free revisions</strong> across items on your build ($5 after)</li>
+        </ul>
+      </div>
+      <div class="tier-card" data-tier="alpha_vip" data-price="25">
+        <strong>Alpha Chat VIP Membership</strong>
+        <div class="tier-price">$25 <small style="font-size:13px;color:var(--muted)">in $LiuSal</small></div>
+        <ul class="tier-list">
+          <li>Unlocks <strong>private Alpha VIP channels</strong> &amp; early drop previews</li>
+          <li>Directly funds <strong>$LiuSal liquidity reserves</strong></li>
+          <li>Priority physical sample &amp; custom build queue</li>
         </ul>
       </div>
     </div>
@@ -185,7 +198,7 @@
       <button class="tab-btn active" data-tab="stage3d">Stage 1: 3D Fabric &amp; AI Photo</button>
       <button class="tab-btn" data-tab="stageCad">Stage 2: 2D CAD Pattern &amp; Tech Pack</button>
       <button class="tab-btn" data-tab="stagePrint">Stage 3: 3D Print (.STL / .GLB)</button>
-      <button class="tab-btn" data-tab="stageNft">Stage 4: NFT Metadata &amp; Traits</button>
+      <button class="tab-btn" data-tab="stageNft">Stage 4: NFT Metadata &amp; Seller Price</button>
     </div>
 
     <!-- STAGE 1: 3D GARMENT SPACE & AI PHOTO SWAP -->
@@ -223,6 +236,7 @@
             <button class="pill" data-garment="jacket">Bomber Jacket</button>
             <button class="pill" data-garment="tee">Boxy Tee</button>
             <button class="pill" data-garment="pants">Cargo Pants</button>
+            <button class="pill" data-garment="hat">Structured Hat</button>
           </div>
         </div>
 
@@ -329,7 +343,7 @@
       </div>
     </div>
 
-    <!-- STAGE 4: NFT METADATA & TRAIT PROPERTIES BUILDER -->
+    <!-- STAGE 4: NFT METADATA & CUSTOM SELLER LISTING PRICE -->
     <div class="stage-panel" id="panel-stageNft" style="display:none;">
       <div class="controls-grid" style="margin-top:0;">
         <div class="control-box">
@@ -337,12 +351,16 @@
           <input type="text" id="nftNameInput" value="LiuSal Alien Heavy Hoodie #001" />
         </div>
         <div class="control-box">
+          <label>Your Custom Buyer / Resale Listing Price ($ USD)</label>
+          <input type="number" id="sellerPriceInput" min="1" step="1" value="45" placeholder="Set your listing price for buyers" />
+        </div>
+        <div class="control-box">
           <label>Creator Payout Wallet (15% Resale Royalty)</label>
           <input type="text" id="creatorWalletInput" placeholder="Enter Solana wallet address (e.g. 8Axm...L1HU)" />
         </div>
         <div class="control-box">
-          <label>Custom Trait #1 (Fabric / Edition)</label>
-          <input type="text" id="trait1Input" value="RV Pop-Up Exclusive" />
+          <label>Custom Trait #1 (Edition / Drop)</label>
+          <input type="text" id="trait1Input" value="Series 1 • 111 Cap" />
         </div>
         <div class="control-box">
           <label>Custom Trait #2 (Special Detail)</label>
@@ -350,30 +368,51 @@
         </div>
       </div>
       <div class="control-box" style="margin-top:14px;">
-        <label>Live Metaplex NFT Metadata Preview (JSON)</label>
+        <label>Live Metaplex pNFT Metadata Preview (JSON)</label>
         <pre class="json-box" id="nftJsonPreview"></pre>
         <button class="btn-secondary paid-lock" onclick="downloadNFTJson()" disabled>Download Mint-Ready NFT Metadata (.JSON)</button>
       </div>
     </div>
   </div>
 
-  <!-- STEP 3: LIVE CLIENT COST BREAKDOWN, PAYMENT GATE & 5 REVISIONS -->
+  <!-- STEP 3: COMPLETE BUSINESS PLAN CATALOG & LIVE CLIENT COST BREAKDOWN -->
   <div class="section">
-    <h2 class="section-title"><span>3. Live Client Cost Breakdown &amp; Unlock</span></h2>
+    <h2 class="section-title"><span>3. Full Business Plan Catalog &amp; Live Client Cost Breakdown</span></h2>
 
     <div class="control-box" style="margin-bottom:14px;">
-      <label>Add Optional Digital Files or Physical Sample (Auto-Calculated)</label>
-      <div class="pill-row" id="addonPills">
-        <button class="pill" data-addon="cad" data-cost="7">+ CAD File ($7)</button>
-        <button class="pill" data-addon="pattern" data-cost="12">+ Sewing Pattern ($12)</button>
-        <button class="pill" data-addon="glb" data-cost="15">+ 3D .GLB / .STL ($15)</button>
-        <button class="pill" data-addon="techpack" data-cost="19">+ Full Tech Pack ($19)</button>
-        <button class="pill" data-addon="sample" data-cost="200">+ IRL Cut &amp; Sew Sample ($200)</button>
+      <label>Single Digital Fashion Files (20% OFF when paid in $LiuSal)</label>
+      <div class="pill-row addon-group" style="margin-bottom:12px;">
+        <button class="pill" data-addon="cad" data-cat="digital" data-cost="7">+ CAD File ($7)</button>
+        <button class="pill" data-addon="pattern" data-cat="digital" data-cost="12">+ Sewing Pattern ($12)</button>
+        <button class="pill" data-addon="glb" data-cat="digital" data-cost="15">+ 3D .GLB / .STL Mesh ($15)</button>
+        <button class="pill" data-addon="techpack" data-cat="digital" data-cost="19">+ Tech Pack ($19)</button>
       </div>
-      <div style="margin-top:10px;">
+
+      <label>Ready-to-Manufacture Packs (CAD + Graded Pattern + 3D Mesh + Tech Pack + In-Game Wearable • 20% OFF in $LiuSal)</label>
+      <div class="pill-row addon-group" style="margin-bottom:12px;">
+        <button class="pill" data-addon="pack1" data-cat="digital" data-cost="39">+ 1 Style Complete Pack ($39)</button>
+        <button class="pill" data-addon="pack8" data-cat="digital" data-cost="89">+ Full 8-Colorway Vault Pack ($89)</button>
+      </div>
+
+      <label>Physical 1-of-1 Cut-and-Sew Custom Samples (Soulbound Holders get $5 Credit)</label>
+      <div class="pill-row addon-group" style="margin-bottom:12px;">
+        <button class="pill" data-addon="sample_hat" data-cat="physical" data-cost="150">+ 1-of-1 Custom Hat ($150)</button>
+        <button class="pill" data-addon="sample_shirt" data-cat="physical" data-cost="200">+ 1-of-1 Custom Shirt ($200)</button>
+        <button class="pill" data-addon="sample_pants" data-cat="physical" data-cost="250">+ 1-of-1 Custom Pants ($250)</button>
+        <button class="pill" data-addon="sample_jacket" data-cat="physical" data-cost="320">+ 1-of-1 Custom Jacket ($320)</button>
+      </div>
+
+      <label>Player Room Minting &amp; Upgrades (Includes 10%–15% Room Owner Merchandise Commission)</label>
+      <div class="pill-row addon-group" style="margin-bottom:12px;">
+        <button class="pill" data-addon="room_mint" data-cat="room" data-cost="15">+ Mint Private/Public Lounge Room ($15)</button>
+        <button class="pill" data-addon="room_layout" data-cat="room" data-cost="3">+ Pre-Built Room Layout ($3)</button>
+        <button class="pill" data-addon="room_render" data-cat="room" data-cost="2">+ 3D Mesh Room Render ($2)</button>
+      </div>
+
+      <div style="margin-top:8px;">
         <label style="display:inline-flex;align-items:center;gap:8px;cursor:pointer;color:var(--text);">
           <input type="checkbox" id="payWithToken" checked />
-          Pay with <strong>$LiuSal Token</strong> (Applies automatic <strong>25% OFF</strong>)
+          Pay with <strong>$LiuSal Token</strong> (Applies automatic <strong>20% OFF</strong> on Digital Files &amp; Packs)
         </label>
       </div>
     </div>
@@ -430,8 +469,9 @@ let state = {
   sculpt: "alien_figure",
   printSpec: "150mm Height • Manifold Watertight Mesh • 2.0mm Wall",
   nftName: "LiuSal Alien Heavy Hoodie #001",
+  sellerPrice: 45,
   creatorWallet: "",
-  trait1: "RV Pop-Up Exclusive",
+  trait1: "Series 1 • 111 Cap",
   trait2: "Glow Alien Emblem",
   addons: [],
   payWithToken: true,
@@ -446,7 +486,7 @@ let animPhase = 0;
 
 function saveState() {
   try {
-    localStorage.setItem("liusal_full_studio_v2", JSON.stringify(state));
+    localStorage.setItem("liusal_full_studio_v4", JSON.stringify(state));
     document.getElementById("saveIndicator").textContent =
       "Saved • " + new Date().toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" });
   } catch (e) {}
@@ -455,7 +495,7 @@ function saveState() {
 
 function loadState() {
   try {
-    const saved = localStorage.getItem("liusal_full_studio_v2");
+    const saved = localStorage.getItem("liusal_full_studio_v4");
     if (saved) state = Object.assign(state, JSON.parse(saved));
   } catch (e) {}
 }
@@ -528,6 +568,7 @@ function initUI() {
   bindInput("gsmInput", "gsm");
   bindInput("printSpecInput", "printSpec");
   bindInput("nftNameInput", "nftName");
+  bindInput("sellerPriceInput", "sellerPrice");
   bindInput("creatorWalletInput", "creatorWallet");
   bindInput("trait1Input", "trait1");
   bindInput("trait2Input", "trait2");
@@ -539,10 +580,11 @@ function initUI() {
     saveState();
   };
 
-  document.querySelectorAll("#addonPills .pill").forEach(btn => {
+  document.querySelectorAll(".addon-group .pill").forEach(btn => {
     if (state.addons.some(a => a.id === btn.dataset.addon)) btn.classList.add("active");
     btn.onclick = () => {
       const id = btn.dataset.addon;
+      const cat = btn.dataset.cat;
       const cost = Number(btn.dataset.cost);
       const label = btn.textContent.replace("+ ", "");
       const idx = state.addons.findIndex(a => a.id === id);
@@ -550,7 +592,7 @@ function initUI() {
         state.addons.splice(idx, 1);
         btn.classList.remove("active");
       } else {
-        state.addons.push({ id, cost, label });
+        state.addons.push({ id, cat, cost, label });
         btn.classList.add("active");
       }
       updateCostBreakdown();
@@ -569,8 +611,12 @@ function initUI() {
 
 function bindInput(elId, key) {
   const el = document.getElementById(elId);
-  el.value = state[key] || "";
-  el.oninput = e => { state[key] = e.target.value; saveState(); };
+  el.value = state[key] !== undefined ? state[key] : "";
+  el.oninput = e => {
+    state[key] = el.type === "number" ? Number(e.target.value) : e.target.value;
+    updateCostBreakdown();
+    saveState();
+  };
 }
 
 function bindPillGroup(containerId, dataAttr, cb) {
@@ -668,9 +714,12 @@ function refreshCadAndNft() {
   const metadata = {
     name: state.nftName,
     symbol: "LIUSAL",
+    standard: "Metaplex pNFT",
     description: state.prompt || `Custom ${state.fabric} ${state.garment} engineered in $LiuSal World Studio.`,
+    seller_listing_price_usd: Number(state.sellerPrice) || 0,
     seller_fee_basis_points: state.tier === "creator" ? 1500 : 0,
     edition_cap: state.tier === "creator" ? 111 : 1,
+    raffle_eligibility: state.tier === "creator" ? "End-of-Series $320 Physical Jacket Raffle" : "None",
     properties: {
       category: "wearable_3d",
       creators: state.creatorWallet ? [{ address: state.creatorWallet, share: 100 }] : []
@@ -689,26 +738,42 @@ function refreshCadAndNft() {
 
 function updateCostBreakdown() {
   const box = document.getElementById("costBreakdown");
-  let subtotal = state.tierPrice;
+  let digitalSubtotal = 0;
+  let physicalSubtotal = 0;
+  let roomSubtotal = 0;
   let rows = `<div class="summary-row"><span>Selected Tier (${state.tier.toUpperCase()})</span><span>$${state.tierPrice.toFixed(2)}</span></div>`;
+
   state.addons.forEach(a => {
-    subtotal += a.cost;
+    if (a.cat === "digital") digitalSubtotal += a.cost;
+    else if (a.cat === "physical") physicalSubtotal += a.cost;
+    else roomSubtotal += a.cost;
     rows += `<div class="summary-row"><span>${a.label}</span><span>$${a.cost.toFixed(2)}</span></div>`;
   });
+
   let credit = 0;
-  if (state.tier === "soulbound" && state.addons.some(a => a.id === "sample")) {
+  if (state.tier === "soulbound" && physicalSubtotal > 0) {
     credit = 5;
-    rows += `<div class="summary-row" style="color:var(--accent2);"><span>Soulbound Fit Holder Sample Credit</span><span>-$5.00</span></div>`;
+    rows += `<div class="summary-row" style="color:var(--accent2);"><span>Soulbound Wearable Holder Physical Sample Credit</span><span>-$5.00</span></div>`;
   }
-  const afterCredit = Math.max(0, subtotal - credit);
-  const discount = state.payWithToken ? afterCredit * 0.25 : 0;
+
+  const discount = (state.payWithToken && digitalSubtotal > 0) ? digitalSubtotal * 0.20 : 0;
   if (discount > 0) {
-    rows += `<div class="summary-row" style="color:var(--accent);"><span>$LiuSal Token Payment Discount (25% OFF)</span><span>-$${discount.toFixed(2)}</span></div>`;
+    rows += `<div class="summary-row" style="color:var(--accent);"><span>$LiuSal Token Discount (20% OFF Digital Files &amp; Packs)</span><span>-$${discount.toFixed(2)}</span></div>`;
   }
-  const finalTotal = Math.max(0, afterCredit - discount);
+
+  const finalTotal = Math.max(0, state.tierPrice + digitalSubtotal + physicalSubtotal + roomSubtotal - credit - discount);
   rows += `<div class="summary-row total"><span>Total Due</span><span>$${finalTotal.toFixed(2)}</span></div>`;
+
+  if (state.sellerPrice > 0) {
+    rows += `<div class="summary-row" style="color:var(--accent2);font-size:14px;"><span>Your Custom Buyer Listing Price (Set in Stage 4)</span><span>$${Number(state.sellerPrice).toFixed(2)}</span></div>`;
+  }
+
+  if (roomSubtotal > 0) {
+    rows += `<div style="font-size:13px;color:var(--accent2);margin-top:6px;">Room Owner Perk Active: Earn <strong>10%–15% commission</strong> on merchandise sold inside your minted room.</div>`;
+  }
+
   if (state.tier === "creator") {
-    rows += `<div style="font-size:13px;color:var(--gold);margin-top:6px;">Creator Perk Active: <strong>15% Royalty</strong> routes directly to your wallet on every secondary resale.</div>`;
+    rows += `<div style="font-size:13px;color:var(--gold);margin-top:6px;">Collector Wearable Perk Active: Hard-capped at <strong>111 per Series</strong> (auto-rolls at 111), equips on avatar, transferable <strong>Metaplex pNFT</strong> with <strong>15% Creator Royalty</strong> on every resale, plus entry into the <strong>end-of-series $320 physical jacket raffle</strong>.</div>`;
   }
   box.innerHTML = rows;
 }
@@ -930,6 +995,13 @@ function renderLoop() {
     ctx.fillStyle = state.character === "robe" ? "#f472b6" : "#d9a077";
     ctx.beginPath();
     ctx.arc(0, 86, 36 * widthScale, 0, Math.PI * 2);
+    ctx.fill();
+  }
+
+  if (state.garment === "hat") {
+    ctx.fillStyle = buildGarmentFill(ctx, -45, 34, 90, 26);
+    ctx.beginPath();
+    ctx.roundRect(-42 * widthScale, 36, 84 * widthScale, 20, 8);
     ctx.fill();
   }
 
